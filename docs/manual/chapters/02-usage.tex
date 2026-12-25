@@ -1,0 +1,41 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Installing and Using the Program}\label{ch:usage}
+\section{Getting the Program}
+calibreEngine is distributed as a single executable, \texttt{ce-convert}. On Arch Linux the repository provides a package recipe in \texttt{packaging/arch}; building it with \texttt{makepkg} produces a \texttt{.pkg.tar.zst} file that installs the program into \texttt{/usr/bin} when opened with the system software installer. No other software is needed to run it.
+
+\section{Converting a Book}
+Open a terminal in the folder that holds the book and type the name of the program, the book, and the file to create. The extension of the output file chooses the format.
+\begin{verbatim}
+ce-convert book.epub book.md        # Markdown plus book_images/
+ce-convert book.epub book.txt       # plain text
+ce-convert book.epub book.txtz      # ZIP with index.txt, images/, metadata.opf
+\end{verbatim}
+
+A calibre-style command also works:
+\begin{verbatim}
+ce-convert book.epub book.txtz --txt-output-formatting=markdown \
+    --keep-image-references
+\end{verbatim}
+
+\section{What You Get}
+\subsection{Markdown}
+The \texttt{.md} output is a single Markdown file. Its pictures are copied into a folder next to it named after the book, for example \texttt{book\_images}, and the text links to them.
+
+\subsection{TXTZ}
+A \texttt{.txtz} file is a ZIP archive containing \texttt{index.txt} (the text), an \texttt{images} folder with numbered files such as \texttt{000000.jpg}, and \texttt{metadata.opf}. Images are copied from the book without being recompressed.
+
+\subsection{Plain Text}
+The \texttt{.txt} output holds only the text. Use \texttt{--use-alt-text-for-images} to leave the description of each picture in place.
+
+\section{Common Tasks}
+\begin{description}
+  \item[Add a header with the title and author.] Use \texttt{--markdown-front-matter}.
+  \item[Keep web links.] Use \texttt{--keep-links}.
+  \item[Wrap long lines.] Use \texttt{--max-line-length=80}.
+  \item[Same output every time.] Use \texttt{--deterministic}.
+  \item[Fix a wrong title or author.] Use \texttt{--title} and \texttt{--authors}.
+  \item[See all options.] Run \texttt{ce-convert --help}.
+\end{description}
+
+\section{When Something Goes Wrong}
+The program prints a message that says what is wrong and exits with a non-zero status. The usual causes are a file that is not an EPUB, a book protected by DRM, an option that is not implemented, or a damaged archive. Add \texttt{-v} for more detail, repeated for more still.

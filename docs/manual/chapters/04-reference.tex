@@ -1,0 +1,50 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Command-Line Reference}\label{ch:ref}
+\begin{verbatim}
+ce-convert input_file output_file [options]
+\end{verbatim}
+The output format is inferred from the extension of \texttt{output\_file}: \texttt{.md}, \texttt{.txt}, or \texttt{.txtz}. The program exits with status 0 on success and 1 on any error. Unknown options are rejected.
+
+\section{Conversion}
+\begin{description}
+  \item[\texttt{--base-font-size}] Base size in points for resolving relative CSS sizes (default 0).
+  \item[\texttt{--debug-pipeline DIR}] Write intermediate files (input manifest, computed style rows, output) to \texttt{DIR}.
+  \item[\texttt{--extra-css FILE}] CSS applied after the stylesheets of the book.
+  \item[\texttt{--filter-css LIST}] Comma-separated CSS properties to ignore.
+  \item[\texttt{--input-encoding NAME}] Override detected text encoding, for example \texttt{windows-1252}.
+  \item[\texttt{--input-profile}, \texttt{--output-profile}] Accepted; only \texttt{default} has an effect, and others produce a warning.
+\end{description}
+
+\section{General}
+\begin{description}
+  \item[\texttt{--deterministic}] Fixed ZIP timestamps for reproducible output.
+  \item[\texttt{-h}, \texttt{--help}] Show help.
+  \item[\texttt{-v}, \texttt{--verbose}] More messages; repeat for more detail.
+  \item[\texttt{--version}] Show the version.
+\end{description}
+
+\section{Markdown}
+\begin{description}
+  \item[\texttt{--markdown-compat=gfm|calibre}] Flavor. \texttt{gfm} (default) writes clean GitHub Flavored Markdown; \texttt{calibre} mirrors calibre's escaping.
+  \item[\texttt{--markdown-front-matter}] Prepend YAML front matter with the book metadata.
+  \item[\texttt{--image-dir NAME}] Folder name used in image links.
+\end{description}
+
+\section{Metadata Overrides}
+\texttt{--title}, \texttt{--authors} (comma separated), \texttt{--language}, \texttt{--publisher}, \texttt{--pubdate}, \texttt{--series}, and \texttt{--series-index} replace the value found in the book.
+
+\section{Text Output}
+\begin{description}
+  \item[\texttt{--txt-output-formatting=plain|markdown}] Formatting inside \texttt{.txt} and \texttt{.txtz}. \texttt{textile} is rejected.
+  \item[\texttt{--keep-image-references}] Write image links such as \texttt{images/000000.jpg}.
+  \item[\texttt{--use-alt-text-for-images}] Use the alternative text when image references are off.
+  \item[\texttt{--keep-links}] Keep external links.
+  \item[\texttt{--inline-toc}] Put a table of contents at the start, from the NCX or navigation document.
+  \item[\texttt{--max-line-length N}] Wrap prose at \texttt{N} characters; 0 disables wrapping. Headings, tables, and code are left alone.
+  \item[\texttt{--force-max-line-length}] Also break words longer than the limit.
+  \item[\texttt{-n}, \texttt{--newline=system|unix|windows|old\_mac}] Newline style.
+  \item[\texttt{--txt-output-encoding}] Only \texttt{utf-8} is implemented.
+\end{description}
+
+\section{Rejected Options}
+\texttt{--smarten-punctuation}, \texttt{--remove-paragraph-spacing}, \texttt{--insert-blank-line}, and \texttt{--search-replace} are listed in the help for compatibility but stop with an explicit error. The authoritative matrix is \texttt{docs/compatibility.md} in the repository; the option registry in \texttt{src/cli/main.cpp} must be kept in step with it.

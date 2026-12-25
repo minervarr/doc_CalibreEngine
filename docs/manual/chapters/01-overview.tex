@@ -1,0 +1,20 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{What calibreEngine Is}
+calibreEngine is a small command-line program named \texttt{ce-convert}. It reads an electronic book in EPUB format \parencite{w3cepub33} and writes the text of the book in a form that is easy to read, search, and process: Markdown \parencite{gfmspec}, plain text, or a TXTZ archive that bundles the text with its images and metadata.
+
+The program is a new C++17 implementation of the part of the \texttt{ebook-convert} tool of calibre \parencite{calibre} that is useful for text extraction. It is not a line-by-line translation of calibre. Calibre is used as a behavioral reference and as a test oracle only. The Markdown that calibreEngine writes is meant to be the best reader-facing version of the book; a compatibility mode that imitates calibre's escaping is available but is not the quality target.
+
+\section{What It Does}
+\begin{itemize}
+  \item Reads EPUB 2 and EPUB 3 files (\texttt{.epub}, \texttt{.kepub}): metadata, manifest, reading order, guide, and cover.
+  \item Understands the HTML and a practical subset of the CSS inside the book, so that hidden text is skipped and emphasis, lists, tables, footnotes, figures, and math are kept.
+  \item Rebuilds paragraphs, headings, lists, and tables from fixed-layout books, in which text is placed by position on a page.
+  \item Writes Markdown (\texttt{.md}, with a folder of images), plain text (\texttt{.txt}), or TXTZ (\texttt{.txtz}).
+  \item Produces the same bytes for the same input when asked to be deterministic.
+\end{itemize}
+
+\section{What It Does Not Do}
+calibreEngine converts only from EPUB and only to text-based outputs. It never removes copy protection: books with Adobe rights or non-font encryption are rejected with an explicit message. It performs no network access and no optical character recognition. Options of calibre that are not implemented are refused with an error instead of being ignored, because a silent fallback would produce output that looks right and is wrong.
+
+\section{Who Should Read What}
+Readers who only want to convert books should read Chapter~\ref{ch:usage}. Readers who want to understand or change the code should continue with Chapters~\ref{ch:arch} to~\ref{ch:dev}. Chapter~\ref{ch:ref} lists every option.

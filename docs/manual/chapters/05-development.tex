@@ -1,0 +1,30 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Building and Testing}\label{ch:dev}
+\section{Requirements}
+CMake 3.20 or newer, Ninja, and GCC with C++17 support. The dependencies are git submodules; fetch them with \texttt{git submodule update --init --recursive}. Python 3.12 or newer is needed only for the optional build front end and the conformance scripts; the program itself has no Python dependency.
+
+\section{Build}
+The CMake presets are canonical.
+\begin{verbatim}
+cmake --preset release
+cmake --build --preset release
+\end{verbatim}
+The binary is \texttt{build/release/ce-convert}. The \texttt{dev} preset adds AddressSanitizer and UndefinedBehaviorSanitizer and treats warnings as errors. The script \texttt{tools/pgo.sh} builds a profile-guided, link-time-optimized binary in \texttt{build/release-pgo}. The version comes from \texttt{manifest.json}; do not edit \texttt{include/ce/version.hpp} to change it.
+
+An out-of-tree build also works: \texttt{cmake -S . -B /tmp/ce-build -DCMAKE\_BUILD\_TYPE=Release}.
+
+\section{Test}
+\begin{verbatim}
+ctest --preset release
+\end{verbatim}
+At the time of writing the suite has 206 tests: 200 Catch2 unit tests, the conformance checks against recorded calibre output, golden-output comparison, determinism, command-line behavior, and a Markdown parse check. Unit tests build their EPUB files in memory with \texttt{ZipWriter} and need neither calibre nor files outside the repository. The shell checks are in \texttt{tools/}, and \texttt{tools/check-all.sh} runs them together.
+
+\section{Rules for Contributors}
+\begin{itemize}
+  \item Use only C++17, RAII, and the standard containers; no owning raw pointers.
+  \item Every new parser, escaping rule, or user-visible option needs a unit test.
+  \item Keep the option registry and \texttt{docs/compatibility.md} in sync: implement an option or reject it explicitly.
+  \item A new dependency must be a pinned submodule, listed in \texttt{third\_party/README.md} and \texttt{NOTICE}.
+  \item Format with \texttt{clang-format} using the repository configuration.
+  \item Benchmark large books after parser, CSS, or layout changes.
+\end{itemize}

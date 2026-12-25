@@ -1,0 +1,32 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Architecture}\label{ch:arch}
+\section{Pipeline}
+A conversion is a short pipeline. The ZIP container is read with miniz, and zlib-ng supplies DEFLATE and CRC-32. The file \texttt{META-INF/container.xml} names the OPF package file, which pugixml parses into metadata, manifest, spine, and guide. The result is a \texttt{Book} object that is the only boundary between input and output. Then, for each spine document in turn, the HTML is parsed with Lexbor \parencite{lexbor}, the linked and embedded CSS is resolved into computed styles, and a Markdown or plain-text writer emits the text. Used images are collected, sorted by manifest reference, and written with the output.
+
+\section{Source Layout}
+\begin{description}
+  \item[\texttt{include/ce/}] Public headers: options, errors, URL helpers, ZIP, EPUB model, HTML and CSS wrappers, Markdown and TXTZ writers, limits, version.
+  \item[\texttt{src/core/}] Library code with no knowledge of books: ZIP, DEFLATE, CRC, encoding detection, XML, HTML, CSS, URL, options, logging.
+  \item[\texttt{src/formats/epub.cpp}] The EPUB reader.
+  \item[\texttt{src/output/}] The Markdown and plain-text writer, the fixed-layout geometry layer (\texttt{layout.cpp}), the table classifier (\texttt{table.cpp}), and the TXTZ writer.
+  \item[\texttt{src/cli/main.cpp}] Option registry, help text, and the conversion driver.
+  \item[\texttt{tests/}, \texttt{tools/}] Unit tests, corpus, conformance and determinism scripts.
+\end{description}
+The static library \texttt{ce\_core} holds everything except the command-line entry point, so that tests link against it directly.
+
+\section{Design Rules}
+\begin{itemize}
+  \item EPUB-internal paths are forward-slash, relative to the OPF directory, and normalized. \texttt{ManifestItem::href} keeps that form; \texttt{archive\_path} is the resolved ZIP path. Paths are joined only through \texttt{ce/url.hpp}.
+  \item Only one spine document is parsed at a time; parsed trees are not kept.
+  \item Computed CSS is limited to the properties the renderer needs; shorthands are expanded in cascade order and custom properties are resolved through \texttt{var()}.
+  \item Fixed-layout reconstruction is DOM-free and lives in its own layer; reflowable table classification is likewise DOM-free.
+  \item The Markdown renderer never uses \texttt{std::regex}.
+  \item Output is deterministic. Timestamps appear only in ZIP metadata.
+  \item Errors are \texttt{ce::Error} exceptions with actionable messages, caught at the command-line boundary.
+\end{itemize}
+
+\section{Safety Limits}
+HTML and XML trees are checked right after parsing: depth at most 512 and at most 500,000 nodes. Exceeding a limit raises \texttt{ce::LimitError}, which aborts the conversion. ZIP entries are capped at 256 MiB, and image verification streams through a fixed 64 KiB buffer, so a declared size cannot force unbounded memory use.
+
+\section{Dependencies}
+miniz (ZIP container), zlib-ng (DEFLATE and CRC-32), pugixml (XML), Lexbor (HTML, CSS, selectors), and Catch2 (tests only). They are pinned git submodules in \texttt{third\_party/} and are built from source.
