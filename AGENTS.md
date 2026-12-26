@@ -1,5 +1,6 @@
 <!-- REPARTO EN TRES REPOSITORIOS. Mapa de rutas viejas -> nuevas (todas relativas al repositorio original calibreEngine):
-  CMakeLists.txt, CMakePresets.json, manifest.json, cmake/, include/, src/, LICENSE, NOTICE, .clang-*, packaging/arch/PKGBUILD,
+  CMakeLists.txt, manifest.json, cmake/, include/, src/, LICENSE, NOTICE, .clang-*, packaging/arch/PKGBUILD,
+  CMakePresets.json, src/cli/main.cpp (now cli/main.cpp) -> test_EpubEngine (moved by the Minervarr refactor 2026-12-26)
   scripts/{build.sh,build_pyz.py,pyproject.toml,uv.lock,src/}, third_party/{miniz,pugixml,lexbor,zlib-ng}  -> src_EpubEngine (mismas rutas)
   tests/ (unit, corpus, fuzz, conformance), tools/, examples/, scripts/tests/, third_party/catch2      -> test_EpubEngine (mismas rutas; tests/CMakeLists.txt + CMakeLists.txt raiz)
   README.md, ROADMAP.md, AGENTS.md, docs/, .opencode/, third_party/README.md, tests/**/README.md,
@@ -114,7 +115,7 @@ Python dependency.
 - No owning raw pointers. Use `std::unique_ptr`/`std::vector`/`std::string`.
 - No new dependency without adding it as a pinned submodule, licensing it in
   `third_party/README.md` and `NOTICE`, and documenting why.
-- Keep the CLI option registry (`src/cli/main.cpp`) and
+- Keep the CLI option registry (`test_EpubEngine/cli/main.cpp`) and
   `docs/compatibility.md` in sync. Implement an option or reject it explicitly.
 - Every new parser, escaping rule, or user-visible option needs a unit test.
 - Use `clang-format` with the repository `.clang-format`.

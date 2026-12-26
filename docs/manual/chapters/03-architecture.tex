@@ -9,7 +9,7 @@ A conversion is a short pipeline. The ZIP container is read with miniz, and zlib
   \item[\texttt{src/core/}] Library code with no knowledge of books: ZIP, DEFLATE, CRC, encoding detection, XML, HTML, CSS, URL, options, logging.
   \item[\texttt{src/formats/epub.cpp}] The EPUB reader.
   \item[\texttt{src/output/}] The Markdown and plain-text writer, the fixed-layout geometry layer (\texttt{layout.cpp}), the table classifier (\texttt{table.cpp}), and the TXTZ writer.
-  \item[\texttt{src/cli/main.cpp}] Option registry, help text, and the conversion driver.
+  \item[\texttt{test_EpubEngine/cli/main.cpp}] Option registry, help text, and the conversion driver.
   \item[\texttt{tests/}, \texttt{tools/}] Unit tests, corpus, conformance and determinism scripts.
 \end{description}
 The static library \texttt{ce\_core} holds everything except the command-line entry point, so that tests link against it directly.

@@ -212,7 +212,7 @@ writes into TXTZ files: `dc-metadata`, optional `x-metadata`, then
 
 ## CLI
 
-`src/cli/main.cpp` uses a table-driven registry. Each option has a type,
+`test_EpubEngine/cli/main.cpp` uses a table-driven registry. Each option has a type,
 default, choices, help text and group. The registry generates help and rejects
 unknown options. `--help` and `--version` are handled before the positional
 input/output check.
