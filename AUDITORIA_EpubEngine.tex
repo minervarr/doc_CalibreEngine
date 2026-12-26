@@ -1,0 +1,244 @@
+% SPDX-License-Identifier: AGPL-3.0-only
+% Generated from the audit data of the engine; edit the .tex freely afterwards.
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=man,lang=en,floats=intext]{apa7x}
+\addbibresource{refs.bib}
+\usepackage{fvextra}
+\fvset{fontsize=\scriptsize,breaklines=true,breakanywhere=true}
+
+\title{Mathematical Audit of epub\_engine: Text Encodings and CRC-32 Checked in Lean 4}
+\shorttitle{Audit of epub\_engine}
+\author{Nerio Alvaro Valdez Arroyo}
+\affiliation{Minervarr}
+\authornote{disclosures={No conflict of interest. Audit, proofs and measurements were produced with the help of an AI assistant (Claude) and checked by running the code on one machine (Linux x86-64, see Method).}, correspondence={Nerio Alvaro Valdez Arroyo, Minervarr.}}
+\keywords{UTF-8, UTF-16, CRC-32, Windows-1252, formal verification, Lean 4, optimisation}
+\begin{abstract}
+We audited the calculations of epub\_engine (src-epub-engine), a C++ library that reads EPUB files and converts them to text. Most of its arithmetic is delegated to zlib-ng (CRC-32, DEFLATE), miniz (ZIP) and lexbor (HTML); its own mathematics is the conversion of text encodings to UTF-8. We modelled the UTF-8 encoder, the UTF-16 surrogate-pair decoder, the Windows-1252 table and the CRC-32 algorithm in Lean 4 and proved that UTF-8 encoding is decodable for every code point of every length class, that surrogate pairs split and join back for all 1,048,576 supplementary code points and stay within U+10FFFF, that continuation bytes are always of the form 10xxxxxx, that the table-driven CRC-32 step equals the bitwise step for every register value and byte, and that CRC-32 of 123456789 is the standard check value. The real code was tested on every Unicode scalar value through UTF-16 in both byte orders, on all 256 byte values in Latin-1 and Windows-1252, and on 301 CRC-32 values produced by the model and confirmed with Python's zlib. The Windows-1252 table equals Python's cp1252 codec. We found one edge case in the CRC-32 wrapper and a latent locale dependency in the CSS number parser, both documented, neither changed. A rewrite of the Latin-1 decoder returns the same bytes and is 1.27 to 1.56 times faster; the same idea applied to Windows-1252 was not faster and was reverted.
+\end{abstract}
+\begin{document}
+\maketitle
+epub\_engine turns EPUB books into plain text and Markdown. Its correctness for readers depends on decoding bytes to characters exactly; a wrong table entry or a lost surrogate changes the text silently. This report audits which calculations belong to the library, proves the ones that are simple enough to state exactly, ties the proofs to the real code with tests, and optimises one routine without changing its output.
+\section{Method}
+The tree audited is src-epub-engine at its current head; the files under src/ were read and calculations listed with file and line. A model of the character-encoding and CRC-32 routines was written in Lean 4 (version 4.37.1; de Moura \& Ullrich, 2021) with bit-vectors of the C++ widths and proved with \texttt{decide} and \texttt{bv\_\allowbreak{}decide}. The Lean files are in test-epub-engine/lean and are reproduced in the appendices. The test tests/unit/test\_encoding\_math.cpp runs the real code against the model's output and against an independent UTF-8 encoder written in the test. CRC-32 values from the model were also compared with Python's zlib, and the Windows-1252 table with Python's cp1252 codec. Timings are the best of seven runs on 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz, g++ (GCC) 16.2.1 20261122, Release build, one thread.
+\section{Results}
+\subsection{Audit of the calculations}
+Table~\ref{tab:audit} lists every calculation found. Wrapper means the arithmetic is done by a third-party library and only the wrapper was read.
+\begin{apatable}{Calculations Found in epub\_engine}{tab:audit}
+  \footnotesize
+  \begin{tabular}{@{}p{4.3cm}p{3.3cm}p{1.9cm}p{5.4cm}@{}}\toprule
+  \textbf{Where} & \textbf{Calculation} & \textbf{Kind} & \textbf{Risk or finding} \\ \midrule
+  \texttt{src/\allowbreak{}core/\allowbreak{}encoding.cpp:16-32} & \texttt{append\_\allowbreak{}utf8}: code point to UTF-8 & Own & Never receives a surrogate or a value above U+10FFFF from the decoders; proved correct on all four length classes. \\
+  \texttt{src/\allowbreak{}core/\allowbreak{}encoding.cpp:147-179} & \texttt{decode\_\allowbreak{}utf16}: surrogate pairs & Own & Lone surrogates become U+FFFD; proved split/join are inverse and in range. \\
+  \texttt{src/\allowbreak{}core/\allowbreak{}encoding.cpp:181-191} & Windows-1252 table & Own, table & Table equals Python's cp1252 codec for all 27 defined bytes in 0x80-0x9F; the 5 undefined bytes map to U+FFFD by design. \\
+  \texttt{src/\allowbreak{}core/\allowbreak{}encoding.cpp:193-216} & Windows-1252 and Latin-1 decoders & Own & Output size is not bounded by the input size (up to 2x or 3x); the optimised Latin-1 decoder pre-sizes exactly. \\
+  \texttt{src/\allowbreak{}core/\allowbreak{}crc32.cpp:7-12} & \texttt{ce::crc32} & Wrapper (zlib-ng) & With a null pointer it returns 0 whatever the running value, whereas zlib returns the running value for an empty chunk. Callers start from 0, where both agree. \\
+  \texttt{src/\allowbreak{}core/\allowbreak{}deflate.cpp} & raw DEFLATE compress and verify & Wrapper (zlib-ng) & Compression is zlib-ng's; size bounds are checked against 32 bits. \\
+  \texttt{src/\allowbreak{}core/\allowbreak{}zip.cpp} & ZIP read and write & Wrapper (miniz) & CRC is checked on read through \texttt{ce::crc32}. \\
+  \texttt{src/\allowbreak{}core/\allowbreak{}url.cpp:14-27, 126-158} & hex value, percent decode and encode & Own, small & Nibble arithmetic only; rejects malformed escapes by leaving them untouched. \\
+  \texttt{src/\allowbreak{}core/\allowbreak{}css.cpp:317-321} & \texttt{strtod} for CSS numbers & Own, uses C library & Depends on the process C locale: with a locale that uses a comma, \texttt{1.5} would parse as 1. The library never calls setlocale; a host application could. Not changed. \\
+  \texttt{src/\allowbreak{}output/\allowbreak{}layout.cpp:699, 755} & \texttt{ceil}, \texttt{lround} of the baseline & Own, floating point & Baselines closer than 0.5 may fall on either side of the rounding boundary; deterministic for equal input. \\
+  \texttt{src/\allowbreak{}output/\allowbreak{}txtz.cpp:105-110} & \texttt{format\_\allowbreak{}number} & Own & Uses the classic locale on purpose: output does not depend on the host locale. \\
+  \bottomrule
+  \end{tabular}
+  \tablenote{Line numbers refer to the files after the optimisation described below.}
+\end{apatable}
+\subsection{Formal verification}
+The theorems of Table~\ref{tab:proofs} are in EpubProofs.lean (Appendix~\ref{app:lean0}). All compile without \texttt{sorry}. Those marked bv\_decide use a SAT solver and record the axiom \texttt{Lean.ofReduceBool}; the CRC-32 check value uses the kernel only.
+\begin{apatable}{Statements Proved in Lean 4 for epub\_engine}{tab:proofs}
+  \footnotesize
+  \begin{tabular}{@{}p{3.8cm}p{7.6cm}p{3.2cm}@{}}\toprule
+  \textbf{Theorem} & \textbf{Statement} & \textbf{Status} \\ \midrule
+  \texttt{utf8\_\allowbreak{}1} .. \texttt{utf8\_\allowbreak{}4} & For every code point of each length class (1, 2, 3 and 4 bytes) the encoder's bytes decode back to it under an independently written decoder. & Proved (\texttt{bv\_\allowbreak{}decide}) \\
+  \texttt{utf8\_\allowbreak{}cont} & Every continuation byte written is 0x80..0xBF. & Proved (\texttt{bv\_\allowbreak{}decide}) \\
+  \texttt{utf16\_\allowbreak{}roundtrip}, \texttt{utf16\_\allowbreak{}ranges} & Splitting a code point from U+10000 to U+10FFFF into surrogates and joining them returns it; the halves are in D800..DBFF and DC00..DFFF. & Proved (\texttt{bv\_\allowbreak{}decide}) \\
+  \texttt{join16\_\allowbreak{}in\_\allowbreak{}range} & Any valid pair joins to a value between U+10000 and U+10FFFF, never beyond. & Proved (\texttt{bv\_\allowbreak{}decide}) \\
+  \texttt{cp1252High\_\allowbreak{}len}, \texttt{cp1252\_\allowbreak{}undefined} & The table has 32 entries; exactly bytes 0x81, 0x8D, 0x8F, 0x90 and 0x9D are undefined. & Proved (\texttt{decide}) \\
+  \texttt{table\_\allowbreak{}eq\_\allowbreak{}bitwise} & For every 32-bit register and every byte, the table-driven CRC step equals eight bitwise shift steps. & Proved (\texttt{bv\_\allowbreak{}decide}) \\
+  \texttt{crc32\_\allowbreak{}check} & CRC-32 of the ASCII string 123456789 is 0xCBF43926. & Proved (kernel) \\
+  \texttt{crc32\_\allowbreak{}append} & The CRC of a concatenation equals continuing the register over the second part. & Proved (simp) \\
+  \bottomrule
+  \end{tabular}
+  \tablenote{Not proved: that the C++ equals the model; that zlib-ng's slicing implementation is correct (it applies the proved step several bytes at a time; only its outputs are tested); behaviour on malformed UTF-8 (the engine copies UTF-8 input as is).}
+\end{apatable}
+\subsection{Link between the model and the code}
+Vectors.lean prints the CRC-32 of 301 deterministic inputs; the same values computed with Python's zlib agree in 301 of 301 cases, and the real \texttt{ce::crc32} agrees too. The test also checks the standard value, chunked updates at nine cut points and the null-pointer edge case. For text, the real \texttt{ce::decode\_\allowbreak{}text} was run on every Unicode scalar value from U+0001 to U+10FFFF except surrogates, as UTF-16 little and big endian, in batches of about one megabyte, against an independent UTF-8 encoder; on lone surrogates; and on all 256 byte values as Latin-1 and Windows-1252, alone and in buffers of up to 300,001 bytes. The project has 212 tests; all pass (206 existing and 6 new).
+\subsection{Optimisation with identical results}
+The original Latin-1 decoder appended each character with \texttt{push\_\allowbreak{}back} into a string that had reserved only the input size, although every byte of 0x80 or more takes two output bytes. The new decoder counts the high bytes first, allocates the exact output size and writes by pointer. A first attempt applied the same idea to Windows-1252; it was slower (0.94 and 0.63 times the original speed on the two mixes) and was reverted, so the Windows-1252 decoder is unchanged. Table~\ref{tab:bench} gives throughput on 4 MiB buffers; the benchmark program first checks that both decoders return identical strings.
+\begin{apatable}{Measured Effect of the Optimisation}{tab:bench}
+  \footnotesize
+  \begin{tabular}{@{}p{5.6cm}p{3cm}p{3.2cm}p{2cm}@{}}\toprule
+  \textbf{Input} & \textbf{Original (MB/s)} & \textbf{Optimised (MB/s)} & \textbf{Ratio} \\ \midrule
+  Latin-1, 95\% below 0x80 & 769.9 & 1202.9 & 1.56 \\
+  Latin-1, 50\% at or above 0x80 & 237.2 & 301.5 & 1.27 \\
+  Windows-1252, ASCII-heavy (unchanged) & 672.1 & 650.5 & 0.97 \\
+  Windows-1252, accented (unchanged) & 199.7 & 203.2 & 1.02 \\
+  \bottomrule
+  \end{tabular}
+  \tablenote{Best of seven runs, one thread, Release build, 4 MiB deterministic buffers. Rows for Windows-1252 show run-to-run noise on code that was not changed. Program: tests/bench\_decode.cpp.}
+\end{apatable}
+\section{Discussion}
+The library's own arithmetic is small and correct as far as it can be stated: UTF-8 and surrogate handling are proved for the whole code-point range, the table agrees with an independent codec, and the CRC step is proved equal to its bitwise definition. The optimisation is modest and honest: one decoder gained 27 to 56\%, another attempt failed and was undone. Open points for the author: the CRC wrapper returns 0 for a null pointer even with a non-zero running value (harmless today), and \texttt{strtod} in the CSS parser would misparse decimals if a host application selected a comma-decimal C locale; making it locale-independent would change code that currently works, so it was left for decision. DEFLATE, ZIP and HTML parsing were audited only at their wrappers.
+\printreferences
+\appendix
+\section{EpubProofs.lean}
+\label{app:lean0}
+\begin{Verbatim}
+/-
+  EpubProofs -- a Lean 4 model of what epub_engine does with character data:
+    * `append_utf8`    (src/core/encoding.cpp)  UTF-8 encoder, used by every decoder
+    * `decode_utf16`   (src/core/encoding.cpp)  surrogate-pair combination
+    * `windows_1252_codepoint`, `decode_latin1`
+    * CRC-32 (`ce::crc32` in src/core/crc32.cpp is a thin wrapper around zlib-ng)
+
+  PROVED: statements about the model, with bit-vectors of the C++ widths.
+  NOT PROVED: that the C++ equals the model. tests/unit/encoding_math_test.cc runs the real
+  `ce::decode_text` and `ce::crc32` on the inputs listed by Vectors.lean and on the whole code-point range.
+-/
+import Std.Tactic.BVDecide
+
+namespace EpubProofs
+
+/-! ## UTF-8 -/
+
+/-- The four branches of `append_utf8`, as (lead, continuation bytes). -/
+def enc1 (c : BitVec 32) : BitVec 8 := c.truncate 8
+def enc2 (c : BitVec 32) : BitVec 8 × BitVec 8 :=
+  ((0xC0 : BitVec 32) ||| (c >>> 6)).truncate 8 |> fun a => (a, ((0x80 : BitVec 32) ||| (c &&& 0x3F)).truncate 8)
+def enc3 (c : BitVec 32) : BitVec 8 × BitVec 8 × BitVec 8 :=
+  (((0xE0 : BitVec 32) ||| (c >>> 12)).truncate 8,
+   ((0x80 : BitVec 32) ||| ((c >>> 6) &&& 0x3F)).truncate 8,
+   ((0x80 : BitVec 32) ||| (c &&& 0x3F)).truncate 8)
+def enc4 (c : BitVec 32) : BitVec 8 × BitVec 8 × BitVec 8 × BitVec 8 :=
+  (((0xF0 : BitVec 32) ||| (c >>> 18)).truncate 8,
+   ((0x80 : BitVec 32) ||| ((c >>> 12) &&& 0x3F)).truncate 8,
+   ((0x80 : BitVec 32) ||| ((c >>> 6) &&& 0x3F)).truncate 8,
+   ((0x80 : BitVec 32) ||| (c &&& 0x3F)).truncate 8)
+
+/-- A standard UTF-8 decoder (RFC 3629), written independently of the encoder. -/
+def dec2 (a b : BitVec 8) : BitVec 32 := ((a.zeroExtend 32 &&& 0x1F) <<< 6) ||| (b.zeroExtend 32 &&& 0x3F)
+def dec3 (a b c : BitVec 8) : BitVec 32 :=
+  ((a.zeroExtend 32 &&& 0x0F) <<< 12) ||| ((b.zeroExtend 32 &&& 0x3F) <<< 6) ||| (c.zeroExtend 32 &&& 0x3F)
+def dec4 (a b c d : BitVec 8) : BitVec 32 :=
+  ((a.zeroExtend 32 &&& 0x07) <<< 18) ||| ((b.zeroExtend 32 &&& 0x3F) <<< 12) |||
+  ((c.zeroExtend 32 &&& 0x3F) <<< 6) ||| (d.zeroExtend 32 &&& 0x3F)
+
+theorem utf8_1 (c : BitVec 32) (h : c ≤ 0x7F) : (enc1 c).zeroExtend 32 = c := by
+  simp only [enc1]; bv_decide
+theorem utf8_2 (c : BitVec 32) (h1 : 0x80 ≤ c) (h2 : c ≤ 0x7FF) :
+    dec2 (enc2 c).1 (enc2 c).2 = c := by
+  simp only [dec2, enc2]; bv_decide
+theorem utf8_3 (c : BitVec 32) (h1 : 0x800 ≤ c) (h2 : c ≤ 0xFFFF) :
+    dec3 (enc3 c).1 (enc3 c).2.1 (enc3 c).2.2 = c := by
+  simp only [dec3, enc3]; bv_decide
+theorem utf8_4 (c : BitVec 32) (h1 : 0x10000 ≤ c) (h2 : c ≤ 0x10FFFF) :
+    dec4 (enc4 c).1 (enc4 c).2.1 (enc4 c).2.2.1 (enc4 c).2.2.2 = c := by
+  simp only [dec4, enc4]; bv_decide
+
+/-- Continuation bytes are always 10xxxxxx (0x80..0xBF): the output is never mistaken for a lead byte. -/
+theorem utf8_cont (c : BitVec 32) :
+    (((0x80 : BitVec 32) ||| (c &&& 0x3F)).truncate 8) &&& 0xC0 = 0x80 := by bv_decide
+
+/-! ## UTF-16 surrogate pairs (`decode_utf16`) -/
+
+/-- Split a supplementary code point into (high, low) surrogates. -/
+def split16 (c : BitVec 32) : BitVec 32 × BitVec 32 :=
+  let v := c - 0x10000
+  (0xD800 + (v >>> 10), 0xDC00 + (v &&& 0x3FF))
+
+/-- The combination used by the C++: `0x10000 + ((hi - 0xD800) << 10) + (lo - 0xDC00)`. -/
+def join16 (hi lo : BitVec 32) : BitVec 32 := 0x10000 + ((hi - 0xD800) <<< 10) + (lo - 0xDC00)
+
+theorem utf16_roundtrip (c : BitVec 32) (h1 : 0x10000 ≤ c) (h2 : c ≤ 0x10FFFF) :
+    join16 (split16 c).1 (split16 c).2 = c := by
+  simp only [join16, split16]; bv_decide
+
+theorem utf16_ranges (c : BitVec 32) (h1 : 0x10000 ≤ c) (h2 : c ≤ 0x10FFFF) :
+    0xD800 ≤ (split16 c).1 ∧ (split16 c).1 ≤ 0xDBFF ∧ 0xDC00 ≤ (split16 c).2 ∧ (split16 c).2 ≤ 0xDFFF := by
+  simp only [split16]; bv_decide
+
+/-- The C++ only calls `join16` after checking both ranges, so its result is always a valid
+    supplementary code point (never past U+10FFFF). -/
+theorem join16_in_range (hi lo : BitVec 32) (h1 : 0xD800 ≤ hi) (h2 : hi ≤ 0xDBFF)
+    (h3 : 0xDC00 ≤ lo) (h4 : lo ≤ 0xDFFF) : 0x10000 ≤ join16 hi lo ∧ join16 hi lo ≤ 0x10FFFF := by
+  simp only [join16]; bv_decide
+
+/-! ## Windows-1252 -/
+
+/-- Bytes 0x80..0x9F; 0xFFFD where the code page is undefined (the C++ table). -/
+def cp1252High : List Nat :=
+  [0x20ac, 0xfffd, 0x201a, 0x0192, 0x201e, 0x2026, 0x2020, 0x2021, 0x02c6, 0x2030, 0x0160,
+   0x2039, 0x0152, 0xfffd, 0x017d, 0xfffd, 0xfffd, 0x2018, 0x2019, 0x201c, 0x201d, 0x2022,
+   0x2013, 0x2014, 0x02dc, 0x2122, 0x0161, 0x203a, 0x0153, 0xfffd, 0x017e, 0x0178]
+theorem cp1252High_len : cp1252High.length = 32 := by decide
+/-- Exactly the five bytes the code page leaves undefined map to U+FFFD. -/
+theorem cp1252_undefined :
+    (List.range 32).filter (fun i => cp1252High.getD i 0 == 0xfffd) = [1, 13, 15, 16, 29] := by decide
+
+/-! ## CRC-32 (IEEE 802.3, reflected, polynomial 0xEDB88320) -/
+
+def poly : BitVec 32 := 0xEDB88320
+
+/-- One shift step of the bitwise algorithm. -/
+def step (c : BitVec 32) : BitVec 32 := if c.getLsbD 0 then (c >>> 1) ^^^ poly else c >>> 1
+
+/-- The bitwise definition of the table entry for index n. -/
+def tableEntry (n : BitVec 32) : BitVec 32 := step (step (step (step (step (step (step (step n)))))))
+
+/-- Bitwise: fold a byte into the register, then 8 shift steps. -/
+def bitwiseByte (crc : BitVec 32) (b : BitVec 8) : BitVec 32 :=
+  tableEntry (crc ^^^ b.zeroExtend 32)
+
+/-- Table-driven: `(crc >> 8) ^ T[(crc ^ b) & 0xFF]`. -/
+def tableByte (crc : BitVec 32) (b : BitVec 8) : BitVec 32 :=
+  (crc >>> 8) ^^^ tableEntry ((crc ^^^ b.zeroExtend 32) &&& 0xFF)
+
+/-- The table-driven step equals the bitwise step for EVERY register value and byte. This is the
+    identity behind every fast CRC (zlib-ng's slicing included, which applies it to several bytes). -/
+theorem table_eq_bitwise (crc : BitVec 32) (b : BitVec 8) : tableByte crc b = bitwiseByte crc b := by
+  simp only [tableByte, bitwiseByte, tableEntry, step]
+  bv_decide
+
+def crc32 (data : List (BitVec 8)) : BitVec 32 :=
+  ~~~ (data.foldl (fun c b => bitwiseByte c b) 0xFFFFFFFF)
+
+/-- The standard check value: CRC-32("123456789") = 0xCBF43926. -/
+theorem crc32_check : crc32 ("123456789".toList.map (fun ch => BitVec.ofNat 8 ch.toNat)) = 0xCBF43926 := by
+  decide +kernel
+
+/-- Chunking: crc of a concatenation equals continuing the register (so `crc32(crc32(0,a), b)` works). -/
+theorem crc32_append (a b : List (BitVec 8)) :
+    a.foldl bitwiseByte 0xFFFFFFFF |> fun r => b.foldl bitwiseByte r = (a ++ b).foldl bitwiseByte 0xFFFFFFFF := by
+  simp [List.foldl_append]
+
+end EpubProofs
+
+#print axioms EpubProofs.utf8_4
+#print axioms EpubProofs.table_eq_bitwise
+#print axioms EpubProofs.crc32_check
+\end{Verbatim}
+\section{Vectors.lean}
+\label{app:lean1}
+\begin{Verbatim}
+import EpubProofs
+open EpubProofs
+
+/-- Same deterministic stream as the C++ test: xorshift32 seeded 0x9E3779B9 + n. -/
+def inputBytes (n : Nat) : List (BitVec 8) := Id.run do
+  let mut x : UInt32 := 0x9E3779B9 + n.toUInt32
+  let mut out : List (BitVec 8) := []
+  for _ in [0:n] do
+    x := x ^^^ (x <<< 13)
+    x := x ^^^ (x >>> 17)
+    x := x ^^^ (x <<< 5)
+    out := out ++ [BitVec.ofNat 8 (x &&& 0xFF).toNat]
+  return out
+
+def hex8 (v : BitVec 32) : String :=
+  let d := "0123456789abcdef".toList
+  String.ofList ((List.range 8).reverse.map fun i => d.getD ((v.toNat >>> (4 * i)) % 16) '0')
+
+def main : IO Unit := do
+  for n in [0:301] do
+    IO.println s!"{n} {hex8 (crc32 (inputBytes n))}"
+\end{Verbatim}
+\end{document}
