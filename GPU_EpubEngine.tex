@@ -1,0 +1,30 @@
+% SPDX-License-Identifier: AGPL-3.0-only
+\DocumentMetadata{lang=en}
+\documentclass[mode=man,lang=en,floats=intext]{apa7x}
+\usepackage{fvextra}
+\title{GPU Viability of epub\_engine}
+\shorttitle{GPU viability of epub\_engine}
+\author{Nerio Alvaro Valdez Arroyo}
+\affiliation{Minervarr}
+\authornote{disclosures={No conflict of interest. Measurements and proofs were produced with the help of an AI assistant (Claude) and checked by running the code on an Intel UHD (TGL GT1) and an NVIDIA RTX 3050 Laptop GPU.}}
+\keywords{GPU, Vulkan, viability, Amdahl, Lean 4}
+\begin{abstract}
+The epub\_engine calculations are text decoding and XML/ZIP parsing. Latin-1 decoding is a byte-to-code-point map at about 1.2 GB/s on the CPU, below the PCIe rate but with no arithmetic to amortize two copies; parsing is branchy and serial. No candidate survives the Amdahl estimate and nothing was implemented.
+\end{abstract}
+\begin{document}
+\maketitle
+We walked the source of epub\_engine (the matching src repository) and classified each calculation. Arithmetic intensity, data dependencies, typical input size and copy cost decide: the machine measures 8.1 GB/s upload and 6.3 GB/s download on the RTX and 2.4 and 2.3 GB/s on the Intel GPU, so a calculation that the CPU does faster than these rates cannot win.
+\section{Viability}
+\begin{apatable}{Candidates and Verdict}{tab:c}
+\footnotesize
+\begin{tabular}{@{}p{3.6cm}p{2.6cm}p{8.4cm}@{}}\toprule
+\textbf{Calculation} & \textbf{Verdict} & \textbf{Reason (measured)} \\ \midrule
+Latin-1 / UTF-16 decode & NOT VIABLE & One table lookup per byte; the upload plus download costs more than the decode. \\
+ZIP central directory, CRC & NOT VIABLE & Small data; CRC faster on the CPU than the bus. \\
+XML / HTML tokenizing & NOT VIABLE & Data-dependent branching, serial state machine. \\
+\bottomrule
+\end{tabular}
+\end{apatable}
+\section{Result}
+No GPU code was written; the CPU optimization of the audit stays.
+\end{document}
