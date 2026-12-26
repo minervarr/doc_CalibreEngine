@@ -21,27 +21,75 @@ The engine lives in three repositories: src-epub-engine (the essential code), te
 \footnotesize
 \begin{tabular}{@{}p{1.3cm}p{1.9cm}p{11.4cm}@{}}\toprule
 \textbf{Commit} & \textbf{Date} & \textbf{Message} \\ \midrule
+\texttt{d287d35} & 2026-12-26 & Latin-1 decoder: exact pre-sized output (same bytes, 1.27-1.56x faster) \\
+\texttt{b478dbb} & 2026-12-26 & Epub: UTF-16 and Windows-1252 decoders write through a pointer, same bytes (x1.7, x2.3); differential test \\
 \bottomrule
 \end{tabular}
 \end{apatable}
+\subsection{Files changed}
+\begin{itemize}
+\item \texttt{src/\allowbreak{}core/\allowbreak{}encoding.cpp}
+\end{itemize}
 \section{Repository test-epub-engine}
 \subsection{Commits of the session}
 \begin{apatable}{Commits of test-epub-engine}{tab:test}
 \footnotesize
 \begin{tabular}{@{}p{1.3cm}p{1.9cm}p{11.4cm}@{}}\toprule
 \textbf{Commit} & \textbf{Date} & \textbf{Message} \\ \midrule
+\texttt{e7d710a} & 2026-12-26 & Lean model of UTF-8, UTF-16 and CRC-32; encoding math tests; Latin-1/1252 benchmark \\
+\texttt{f942d66} & 2026-12-26 & Epub GPU Latin-1 decoder by prefix scan: Lean position formula, bit-exact gpu\_latin1\_test, benchmark on both GPUs \\
+\texttt{eeb4056} & 2026-12-26 & Epub: UTF-16 and Windows-1252 decoders write through a pointer, same bytes (x1.7, x2.3); differential test \\
 \bottomrule
 \end{tabular}
 \end{apatable}
+\subsection{Files added}
+\begin{itemize}
+\item \texttt{gpu/\allowbreak{}latin1\_flags.comp}
+\item \texttt{gpu/\allowbreak{}latin1\_scatter.comp}
+\item \texttt{lean/\allowbreak{}.gitignore}
+\item \texttt{lean/\allowbreak{}EpubProofs.lean}
+\item \texttt{lean/\allowbreak{}Vectors.lean}
+\item \texttt{lean/\allowbreak{}lake-manifest.json}
+\item \texttt{lean/\allowbreak{}lakefile.toml}
+\item \texttt{lean/\allowbreak{}lean-toolchain}
+\item \texttt{tests/\allowbreak{}bench\_decode.cpp}
+\item \texttt{tests/\allowbreak{}gpu\_latin1\_test.cpp}
+\item \texttt{tests/\allowbreak{}unit/\allowbreak{}cp1252\_expected.inc}
+\item \texttt{tests/\allowbreak{}unit/\allowbreak{}crc32\_vectors.inc}
+\item \texttt{tests/\allowbreak{}unit/\allowbreak{}test\_encoding\_math.cpp}
+\end{itemize}
+\subsection{Files changed}
+\begin{itemize}
+\item \texttt{CMakeLists.txt}
+\item \texttt{tests/\allowbreak{}CMakeLists.txt}
+\end{itemize}
 \section{Repository doc-epub-engine}
 \subsection{Commits of the session}
 \begin{apatable}{Commits of doc-epub-engine}{tab:doc}
 \footnotesize
 \begin{tabular}{@{}p{1.3cm}p{1.9cm}p{11.4cm}@{}}\toprule
 \textbf{Commit} & \textbf{Date} & \textbf{Message} \\ \midrule
+\texttt{87c5566} & 2026-12-26 & APA 7 audit and formal verification report \\
+\texttt{d5501d2} & 2026-12-26 & audit report: no PDF tagging (tables span pages) \\
+\texttt{e250591} & 2026-12-26 & GPU viability report (APA 7) \\
+\texttt{69a4baa} & 2026-12-26 & GPU report: calculation-level classification with file and line, byte-map proxy benchmark, epub verdict corrected \\
+\texttt{2661b90} & 2026-12-26 & Epub GPU Latin-1 decoder by prefix scan: Lean position formula, bit-exact gpu\_latin1\_test, benchmark on both GPUs \\
+\texttt{46b64a0} & 2026-12-26 & GPU inventory: every function of the engine with file, line and class; report section \\
+\texttt{10e212b} & 2026-12-26 & GPU inventory: 280 more loop functions reviewed by hand; EQ variants reclassified \\
+\texttt{be01777} & 2026-12-26 & Epub: UTF-16 and Windows-1252 decoders write through a pointer, same bytes (x1.7, x2.3); differential test \\
+\texttt{7801b2b} & 2026-12-26 & GPU inventory: 122 scalar arithmetic helpers reviewed by hand (582 functions reviewed in all) \\
+\texttt{1d161fb} & 2026-12-26 & Work log of the 2026-12-26 session: commits, files, tests, proofs, decisions \\
 \bottomrule
 \end{tabular}
 \end{apatable}
+\subsection{Files added}
+\begin{itemize}
+\item \texttt{AUDITORIA\_EpubEngine.tex}
+\item \texttt{BITACORA\_TRABAJO\_GPU.tex}
+\item \texttt{GPU\_EpubEngine.tex}
+\item \texttt{GPU\_INVENTARIO.csv}
+\item \texttt{refs.bib}
+\end{itemize}
 \section{How to Reproduce}
 Build and run from a build directory under /home/nerio/pkg\_t30 (never in /tmp): \texttt{cmake -S test-epub-engine -B build \&\& cmake --build build \&\& ctest --test-dir build}. The optional GPU tests need the sibling src-vulkan-compute-engine and glslc (or slangc for the font engine); they skip with exit code 77 without a Vulkan device. The Lean proofs are in test-epub-engine/lean (\texttt{lake build}); they contain no sorry.
 \section{What Is Proved and What Is Not}
