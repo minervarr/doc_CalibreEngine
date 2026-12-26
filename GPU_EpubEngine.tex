@@ -9,7 +9,7 @@
 \authornote{disclosures={No conflict of interest. Measurements and proofs were produced with the help of an AI assistant (Claude) and checked by running the code on an Intel UHD (TGL GT1) and an NVIDIA RTX 3050 Laptop GPU.}}
 \keywords{GPU, Vulkan, viability, Amdahl, Lean 4}
 \begin{abstract}
-The epub\_engine calculations are text decoding and XML/ZIP parsing. Latin-1 decoding is a byte map at about 0.6 GB/s on the CPU loop. A trivial GPU kernel with both copies beats it only from 1 MB on the RTX and 16 MB on the Intel, while book chapters are tens of kilobytes and decoding is a small part of a conversion; parsing is branchy and serial. No candidate survives the Amdahl estimate and nothing was implemented.
+The epub\_engine calculations are text decoding and XML/ZIP parsing. Latin-1 decoding is a byte map at about 0.6 GB/s on the CPU loop. We built the GPU decoder with a prefix scan, proved the position formula in Lean 4 (EpubProofs.Scan.write\_at, without sorry), and compared it with the CPU decoder byte for byte on both GPUs (8.9 million bytes identical). Including copies it wins only on the RTX above about 1 MB (a factor of 2 at 16 MB) and loses on the Intel GPU at every size, while chapters are tens of kilobytes. It stays an optional test-side shader, not wired into the engine; parsing is branchy and serial.
 \end{abstract}
 \begin{document}
 \maketitle
@@ -19,14 +19,14 @@ We walked the source of epub\_engine (the matching src repository) and classifie
 \footnotesize
 \begin{tabular}{@{}p{3.6cm}p{2.6cm}p{8.4cm}@{}}\toprule
 \textbf{Calculation} & \textbf{Verdict} & \textbf{Reason (measured)} \\ \midrule
-Latin-1 / UTF-16 decode & PROBABLY VIABLE only above 1 MB, rejected by Amdahl & A trivial byte-map kernel with both copies beats the CPU loop from 1 MB on the RTX (0.52 against 1.63 ms) and from 16 MB on the Intel; chapters are tens of KB where the CPU takes under 0.1 ms. The variable-length UTF-8 output also needs a prefix scan, not built. \\
+Latin-1 decode (encoding.cpp:202-222) & VIABLE by prefix scan; built, bit-exact; wins only on the RTX above 1 MB & Output position = i + number of high bytes before i (proved). Full GPU decoder with scan and copies: RTX 0.68 against 1.26 ms at 1 MB and 9.98 against 19.99 ms at 16 MB; Intel loses at every size (91 against 20 ms at 16 MB). Chapters are tens of KB, where the CPU takes under 0.1 ms. \\
 ZIP central directory, CRC & NOT VIABLE & Small data; CRC faster on the CPU than the bus. \\
 XML / HTML tokenizing & NOT VIABLE & Data-dependent branching, serial state machine. \\
 \bottomrule
 \end{tabular}
 \end{apatable}
 \section{Result}
-No GPU code was written; the CPU optimization of the audit stays.
+The GPU Latin-1 decoder is kept as an optional experiment in test-epub-engine (gpu/, tests/gpu\_latin1\_test.cpp); the engine is unchanged and the CPU optimization of the audit stays.
 \section{Classification of Every Calculation}
 Each row is a calculation of the audit with its file and line. Intensity is the arithmetic per byte moved; the copy rates are those measured above.
 \begin{apatable}{Calculation-Level Classification}{tab:l}
@@ -36,7 +36,7 @@ Each row is a calculation of the audit with its file and line. Intensity is the 
 \texttt{src/\allowbreak{}core/\allowbreak{}encoding.cpp:16-32} & \texttt{append\_\allowbreak{}utf8}: code point to UTF-8 & NOT VIABLE & Serial append per code point. \\
 \texttt{src/\allowbreak{}core/\allowbreak{}encoding.cpp:147-179} & \texttt{decode\_\allowbreak{}utf16}: surrogate pairs & PROBABLY VIABLE & Independent per 16-bit unit except surrogate pairs; variable output needs a scan; transfer-bound as Latin-1. \\
 \texttt{src/\allowbreak{}core/\allowbreak{}encoding.cpp:181-191} & Windows-1252 table & NOT VIABLE & 32-entry table. \\
-\texttt{src/\allowbreak{}core/\allowbreak{}encoding.cpp:193-216} & Windows-1252 and Latin-1 decoders & PROBABLY VIABLE & Proxy kernel with copies wins from 1 MB (RTX) and 16 MB (Intel); chapters are tens of KB; rejected by Amdahl. \\
+\texttt{src/\allowbreak{}core/\allowbreak{}encoding.cpp:193-216} & Windows-1252 and Latin-1 decoders & VIABLE & Built with a prefix scan (proved); bit-exact; wins only on the RTX above 1 MB; chapters are tens of KB. \\
 \texttt{src/\allowbreak{}core/\allowbreak{}crc32.cpp:7-12} & \texttt{ce::crc32} & NOT VIABLE & CPU 20--68 GB/s, above the bus. \\
 \texttt{src/\allowbreak{}core/\allowbreak{}deflate.cpp} & raw DEFLATE compress and verify & NOT VIABLE & Serial bit-stream. \\
 \texttt{src/\allowbreak{}core/\allowbreak{}zip.cpp} & ZIP read and write & NOT VIABLE & Serial parsing and disk. \\
@@ -44,6 +44,20 @@ Each row is a calculation of the audit with its file and line. Intensity is the 
 \texttt{src/\allowbreak{}core/\allowbreak{}css.cpp:317-321} & \texttt{strtod} for CSS numbers & NOT VIABLE & Library call on short text. \\
 \texttt{src/\allowbreak{}output/\allowbreak{}layout.cpp:699, 755} & \texttt{ceil}, \texttt{lround} of the baseline & NOT VIABLE & Scalar layout arithmetic. \\
 \texttt{src/\allowbreak{}output/\allowbreak{}txtz.cpp:105-110} & \texttt{format\_\allowbreak{}number} & NOT VIABLE & Scalar formatting. \\
+\bottomrule
+\end{tabular}
+\end{apatable}
+\section{Measurement of the GPU Decoder}
+Total time in ms of the complete GPU decoder (flag pass, inclusive scan of the engine vulkan\_compute\_engine, scatter), upload and download included, against the CPU decoder; lean/EpubProofs.lean proves the position formula (Scan.prefix\_length, total\_length, inclusive\_form, write\_at).
+\begin{apatable}{GPU Latin-1 Decoder Against the CPU Loop (ms)}{tab:d}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ & \multicolumn{2}{c}{Intel UHD} & \multicolumn{2}{c}{RTX 3050} \\ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Bytes & CPU & GPU & CPU & GPU \\ \midrule
+$2^{12}$ & 0.003 & 0.285 & 0.003 & 0.154 \\
+$2^{16}$ & 0.075 & 0.635 & 0.075 & 0.177 \\
+$2^{20}$ & 1.235 & 6.555 & 1.256 & 0.681 \\
+$2^{24}$ & 20.40 & 91.06 & 19.99 & 9.98 \\
 \bottomrule
 \end{tabular}
 \end{apatable}
