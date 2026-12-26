@@ -1,0 +1,399 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Testing}\label{testing}
+
+\subsection{Unit tests}\label{unit-tests}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}{-}preset}\NormalTok{ release}
+\FunctionTok{cmake} \AttributeTok{{-}{-}build} \AttributeTok{{-}{-}preset}\NormalTok{ release}
+\ExtensionTok{ctest} \AttributeTok{{-}{-}preset}\NormalTok{ release}
+\end{Highlighting}
+\end{Shaded}
+
+Current coverage:
+
+\begin{itemize}
+\tightlist
+\item
+  path normalization, href resolution, percent decoding
+\item
+  ZIP round-trip, raw DEFLATE/stored entry copy, CRC-32 vectors and corrupt or
+  truncated payload rejection
+\item
+  EPUB2 and EPUB3 OPF parsing, metadata, unique identifiers, NCX and nav TOC,
+  cover discovery, missing resources and escaping manifest hrefs
+\item
+  Markdown rendering of headings, emphasis, lists, blockquotes, code, tables,
+  links, images, rules, footnotes and inline TOC
+\item
+  block hygiene: spacer paragraphs, edge \texttt{\textless{}br\textgreater{}} trimming, multi-paragraph list
+  items, compact nested lists, definition-term emphasis, fence blank lines and
+  one-blank-line normalization outside fenced blocks
+\item
+  fixed-layout geometry: line merging, paragraph gaps, heading levels, title
+  pages, hanging-indent lists, column and row order, page furniture, text
+  tables and index line blocks
+\item
+  exact golden Markdown and plain-text output for the synthetic corpus
+\item
+  plain-text rendering of every major block construct
+\item
+  CSS cascade: \texttt{!important}, specificity, source order, inline styles, media
+  queries, CSS-wide keywords, \texttt{@supports}, custom properties and \texttt{var()},
+  shorthands, units and filtered properties
+\item
+  renderer style mapping: document-order stylesheets, \texttt{@import}, visibility
+  overrides, strike-through, super/subscript, \texttt{pre-line}, list markers and the
+  debug style dump
+\item
+  writers: newlines, encodings, image copy/inflate, TXTZ and Markdown bundles,
+  metadata generation and image alt-text escaping
+\item
+  CLI: extension inference, option overrides, warnings, rejections, debug
+  dumps and exit codes
+\item
+  option parser edge cases: short values, \texttt{-\/-}, duplicates, invalid values
+\item
+  version metadata
+\end{itemize}
+
+Tests build temporary EPUBs with \texttt{ZipWriter}; they do not depend on calibre or
+on files outside the repository.
+
+Development sanitizer build:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}{-}preset}\NormalTok{ dev}
+\FunctionTok{cmake} \AttributeTok{{-}{-}build} \AttributeTok{{-}{-}preset}\NormalTok{ dev}
+\ExtensionTok{ctest} \AttributeTok{{-}{-}preset}\NormalTok{ dev}
+\end{Highlighting}
+\end{Shaded}
+
+The \texttt{dev} preset treats warnings as errors. Do not add global \texttt{-Wno-*}
+suppressions: fix the warning, configure the dependency (for example,
+\texttt{MINIZ\_NO\_ZLIB\_COMPATIBLE\_NAMES}), or mark third-party headers \texttt{SYSTEM}.
+
+The Python build front end has its own tests:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{uv}\NormalTok{ run }\AttributeTok{{-}{-}directory}\NormalTok{ scripts pytest }\AttributeTok{{-}q}
+\CommentTok{\# or, with pytest installed:}
+\ExtensionTok{python3} \AttributeTok{{-}m}\NormalTok{ pytest scripts/tests }\AttributeTok{{-}q}
+\end{Highlighting}
+\end{Shaded}
+
+They cover preset selection, build paths, version lookup and dry-run behavior;
+they do not need a compiler.
+
+\subsection{Conformance against calibre}\label{conformance-against-calibre}
+
+Calibre is the oracle, but it is not a build or runtime dependency.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Record calibre output for a corpus:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{ebook{-}convert}\NormalTok{ case.epub out.txtz }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}txt{-}output{-}formatting}\OperatorTok{=}\NormalTok{markdown }\AttributeTok{{-}{-}keep{-}image{-}references}
+\end{Highlighting}
+\end{Shaded}
+\item
+  Compare:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{index.txt} after normalizing trailing whitespace
+  \item
+    the image set by SHA-256, ignoring filenames
+  \item
+    \texttt{metadata.opf} after canonicalizing XML and removing timestamps and the
+    contributor string
+  \end{itemize}
+\item
+  Use calibre\textquotesingle s intermediate dump for style debugging:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{ebook{-}convert}\NormalTok{ case.epub out.txtz }\AttributeTok{{-}{-}debug{-}pipeline}\NormalTok{ debug }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}txt{-}output{-}formatting}\OperatorTok{=}\NormalTok{markdown }\AttributeTok{{-}{-}keep{-}image{-}references}
+\end{Highlighting}
+\end{Shaded}
+
+  The \texttt{processed/} stage contains the HTML/CSS after calibre\textquotesingle s CSS flattener.
+  Compare computed styles and fixed-layout geometry against it.
+\end{enumerate}
+
+\subsubsection{Corpus}\label{corpus}
+
+The committed corpus lives in \texttt{tests/corpus}:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{quick\_start/} --- calibre\textquotesingle s six redistributable quick-start EPUBs (CC BY-SA)
+\item
+  \texttt{synthetic/} --- generated EPUBs for footnotes, definitions, table semantics,
+  figures, ruby, MathML, SVG, CSS fidelity, encodings, malformed XHTML,
+  fixed-layout reconstruction (\texttt{layout.epub}) and reflowable formatting
+  (\texttt{formatting.epub})
+\item
+  \texttt{golden/} --- exact Markdown and plain-text output for the synthetic corpus,
+  with provenance
+\item
+  \texttt{expected/\textless{}case\textgreater{}/} --- recorded calibre text, image hashes and normalized
+  metadata
+\end{itemize}
+
+\texttt{tools/check-golden.sh} performs an exact \texttt{diff\ -u} against \texttt{golden/} and
+verifies that every referenced image has a sidecar file. It runs in \texttt{ctest}.
+Regenerate goldens only after an intentional renderer change:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{tools/update{-}golden.sh}\NormalTok{ build/release/ce{-}convert}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{tools/check-synthetic.sh} remains a fast marker smoke check. DRM rejection
+and ZIP edge cases are covered by unit fixtures in \texttt{tests/unit/test\_epub.cpp}.
+
+Run the whole local release gate with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{tools/check{-}all.sh}
+\end{Highlighting}
+\end{Shaded}
+
+This builds and tests both presets and runs the Python build-tool tests.
+Metadata conformance (\texttt{-\/-recorded\ -\/-metadata}) remains a diagnostic: calibre
+rewrites identifiers and language forms, so it is not a byte-for-byte gate.
+
+Record a case with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{tools/record.sh}\NormalTok{ tests/corpus/quick\_start/eng.epub}
+\end{Highlighting}
+\end{Shaded}
+
+Run the comparison with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{tools/conformance.sh}\NormalTok{ tests/corpus/quick\_start/eng.epub}
+\ExtensionTok{tools/conformance.sh} \AttributeTok{{-}{-}recorded}\NormalTok{ tests/corpus/quick\_start/eng.epub}
+\end{Highlighting}
+\end{Shaded}
+
+The harness compares normalized text by default. \texttt{-\/-strict} compares bytes,
+including trailing spaces and blank-line runs; \texttt{-\/-text} ignores whitespace,
+Markdown markers and HTML tags to verify visible-text presence. \texttt{-\/-keep}
+retains the work directory on failure for inspection. \texttt{-\/-recorded} compares
+against \texttt{tests/corpus/expected} and does not require calibre.
+
+\texttt{ctest} includes \texttt{conformance\_quick\_start\_text}, which runs \texttt{-\/-recorded\ -\/-text} over all six quick-start books. All six currently pass visible-text
+parity and image-hash comparison.
+
+Known differences from calibre (documented, not regressions):
+
+\begin{itemize}
+\tightlist
+\item
+  list markers: GFM \texttt{-} versus calibre \texttt{+}
+\item
+  blank-line runs and trailing spaces
+\item
+  two TOC marker-spacing quirks in calibre\textquotesingle s quick-start output
+\item
+  inline emphasis spacing (our markers hug the text; calibre may put a space
+  inside the markers)
+\item
+  metadata fields that are documented in \texttt{docs/compatibility.md}
+\end{itemize}
+
+Because of these, the CTest conformance case uses \texttt{-\/-text}; strict and
+normalized formatting comparison remains available for targeted work.
+
+\subsubsection{Calibre-compatible mode}\label{calibre-compatible-mode}
+
+\texttt{-\/-markdown-compat=calibre} is the conformance mode. It matches calibre\textquotesingle s
+escaping and list marker style but not every whitespace detail. The achieved
+target is visible-text parity on the corpus, with remaining differences
+documented in \texttt{docs/compatibility.md}; strict byte parity is not claimed.
+
+GFM mode is the quality mode. It is tested with golden output and, when
+available, a Markdown parser such as \texttt{pandoc} or \texttt{cmark}; these are development
+checks, not dependencies.
+
+\subsection{Fuzzing and malformed inputs}\label{fuzzing-and-malformed-inputs}
+
+libFuzzer targets live in \texttt{tests/fuzz} and are enabled with
+\texttt{-DCE\_BUILD\_FUZZERS=ON} on Clang. GCC is the default compiler, so pass Clang
+explicitly for this build:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}S}\NormalTok{ . }\AttributeTok{{-}B}\NormalTok{ build/fuzz }\AttributeTok{{-}G}\NormalTok{ Ninja }\AttributeTok{{-}DCE\_BUILD\_FUZZERS}\OperatorTok{=}\NormalTok{ON }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}DCMAKE\_C\_COMPILER}\OperatorTok{=}\NormalTok{/usr/bin/clang }\AttributeTok{{-}DCMAKE\_CXX\_COMPILER}\OperatorTok{=}\NormalTok{/usr/bin/clang++}
+\end{Highlighting}
+\end{Shaded}
+
+They feed bytes to the XHTML parser and style resolver (\texttt{fuzz\_html}), to the
+full EPUB reader (\texttt{fuzz\_epub}), and to the raw inflate/verify wrapper
+(\texttt{fuzz\_deflate}). \texttt{fuzz\_html} also accepts \texttt{tests/fuzz/seeds/html} as a corpus;
+its 600-deep document exercises the post-parse depth limit.
+
+Unit tests cover ZIP bombs, encrypted entries, truncated archives, missing
+manifest entries, an empty spine, DRM rejection, excessive DOM/XML depth and
+node counts, and corrupt DEFLATE streams. Malformed input must fail with a
+\texttt{ce::Error} (or \texttt{ce::LimitError} for a hard limit) and a non-zero exit code,
+never crash.
+
+\subsection{Benchmarks}\label{benchmarks}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./tools/bench.py} \AttributeTok{{-}{-}runs}\NormalTok{ 7 }\AttributeTok{{-}{-}warmup}\NormalTok{ 2 book.epub}
+\ExtensionTok{./tools/bench.py} \AttributeTok{{-}{-}runs}\NormalTok{ 7 }\AttributeTok{{-}{-}format}\NormalTok{ md book.epub}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{bench.py} reports median/p95 wall time, exact per-run peak RSS from \texttt{wait4},
+output size and image count. \texttt{tools/bench.sh} remains as a quick single-run
+wrapper.
+
+For profiling, use the \texttt{profile} preset (\texttt{-O2\ -g\ -pg}, LTO off) and \texttt{gprof}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}{-}preset}\NormalTok{ profile}
+\FunctionTok{cmake} \AttributeTok{{-}{-}build} \AttributeTok{{-}{-}preset}\NormalTok{ profile}
+\BuiltInTok{cd}\NormalTok{ build/profile }\KeywordTok{\&\&} \ExtensionTok{./ce{-}convert}\NormalTok{ book.epub /tmp/out.txtz}
+\ExtensionTok{gprof}\NormalTok{ ./ce{-}convert gmon.out }\KeywordTok{|} \FunctionTok{head} \AttributeTok{{-}40}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{tools/pgo.sh} builds an optional GCC PGO+LTO binary in
+\texttt{build/release-pgo/}. It trains on the bundled quick-start and synthetic
+corpus; normal release output is unchanged.
+
+Reference on the developer machine:
+
+\begin{itemize}
+\tightlist
+\item
+  calibre 9.14, 3 MB MEE teacher\textquotesingle s book: \textasciitilde4 minutes, \textasciitilde500 MB RSS
+\item
+  \texttt{ce-convert} release after the zlib-ng/hot-path pass: \textasciitilde40--45 ms median,
+  \textasciitilde17 MB peak RSS
+\item
+  earlier M10 build on the same book: \textasciitilde0.13 seconds, \textasciitilde14.7 MB peak RSS
+\item
+  \texttt{ce-convert} GCC PGO+LTO: within run-to-run noise of release on this machine
+\item
+  \texttt{ce-convert} release, 6 MB reflowable Team Teaching book: \textasciitilde0.06 seconds
+\end{itemize}
+
+\end{document}

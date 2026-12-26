@@ -1,0 +1,354 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Markdown renderer}\label{markdown-renderer}
+
+The acceptance contract is \texttt{docs/markdown-quality.md}. This document describes
+the current renderer behavior.
+
+\subsection{Modes}\label{modes}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{-\/-markdown-compat=gfm} (default): cleaner CommonMark/GFM output.
+\item
+  \texttt{-\/-markdown-compat=calibre}: uses calibre\textquotesingle s escape set and list marker style
+  where practical. It is best-effort, not yet byte-identical.
+\end{itemize}
+
+\subsection{Blocks}\label{blocks}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{h1}--\texttt{h6} → ATX headings (\texttt{\#}, \texttt{\#\#}, \ldots). Headings suppress emphasis markers.
+\item
+  \texttt{p}, \texttt{div}, \texttt{section}, \texttt{article}, \texttt{aside}, \texttt{header}, \texttt{footer}, \texttt{nav}, \texttt{main},
+  \texttt{address}, \texttt{center}, \texttt{form}, \texttt{fieldset}, \texttt{legend}, \texttt{figure}, \texttt{figcaption},
+  \texttt{dt}, \texttt{dd} → blank-line-separated blocks.
+\item
+  \texttt{dl} → GFM definition list (\texttt{term} followed by \texttt{:\ definition}) in GFM mode;
+  plain text and calibre mode fall back to blocks.
+\item
+  \texttt{blockquote} → every line prefixed with \texttt{\textgreater{}\ } (nested quotes become \texttt{\textgreater{}\ \textgreater{}}).
+\item
+  \texttt{ul}/\texttt{ol} → \texttt{-} or \texttt{N.} items; four spaces per nesting level in GFM, tabs in
+  calibre-compat mode. Continuation lines and multiple paragraphs in an item
+  are indented to the marker width. \texttt{list-style} and \texttt{list-style-type} map
+  \texttt{circle\textbar{}square\textbar{}none} to \texttt{*}, \texttt{+} and no marker; non-decimal ordered styles
+  keep decimal markers.
+\item
+  \texttt{pre} → fenced code block with \texttt{language-…} class detection in GFM mode;
+  four-space indentation in calibre-compat mode.
+\item
+  \texttt{hr} → \texttt{*\ *\ *}.
+\item
+  \texttt{table} → semantic representation chosen by content shape:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    conversation transcript → turn list with line ranges, e.g.
+    \texttt{-\ **1–4\ ·\ J:**\ ...};
+  \item
+    headerless key/value table → bullet list;
+  \item
+    data table → GFM pipe table, with multi-row headers combined and spans
+    expanded into empty cells;
+  \item
+    matrix table → long-format table
+    (\texttt{\textbar{}\ Area\ \textbar{}\ Skill\ \textbar{}\ Level\ \textbar{}\ Descriptor\ \textbar{}});
+  \item
+    cells containing a nested table, \texttt{pre}, blockquote or heading → raw HTML
+    \texttt{\textless{}table\textgreater{}} with spans, caption and safe cell markup preserved.
+    Cells keep inline emphasis, links and code.
+  \end{itemize}
+\item
+  Structural blocks are separated by exactly one blank line. CSS margins do not
+  create blank paragraphs; explicit scene-break markers are preserved.
+\item
+  Empty blocks and \texttt{\textless{}br\textgreater{}}-only paragraphs are skipped. Leading and trailing
+  \texttt{\textless{}br\textgreater{}}s inside a block are trimmed; interior breaks remain.
+\end{itemize}
+
+\subsection{Inline}\label{inline}
+
+\begin{itemize}
+\tightlist
+\item
+  Computed text style produces \texttt{**bold**}, \texttt{*italic*} and \texttt{\textasciitilde{}\textasciitilde{}strikethrough\textasciitilde{}\textasciitilde{}}
+  markers. Font family names ending in \texttt{Bold}, \texttt{Demi}, \texttt{Semibold}, \texttt{Black},
+  \texttt{Heavy}, \texttt{Light}, \texttt{Italic} or \texttt{Oblique} contribute weight/italic hints when
+  the stylesheet does not set \texttt{font-weight}/\texttt{font-style}. The renderer keeps the
+  open markers in a stack so mixed style changes close and reopen them in a
+  valid order.
+\item
+  \texttt{br} → two spaces plus newline (a Markdown hard break).
+\item
+  \texttt{code}, \texttt{kbd}, \texttt{samp}, \texttt{tt} → inline backticks with a fence long enough for
+  the content.
+\item
+  \texttt{a} → \texttt{{[}text{]}(url)} for external links only. Relative and same-document
+  links are reduced to their text because the output is standalone and does
+  not preserve source anchors. \texttt{-\/-keep-links} is required.
+\item
+  Footnote references (\texttt{epub:type="noteref"}, \texttt{role="doc-noteref"}, class
+  \texttt{noteref}) pointing at a footnote container become \texttt{{[}\^{}n{]}}. Definitions are
+  appended once at the end of the book. Cross-document references are resolved
+  through a read-only index pass; numbering follows first-reference order.
+\item
+  \texttt{img} → \texttt{!{[}alt{]}(images/NNNNNN.ext\ "title")} when image references are
+  enabled. Otherwise alt text is used only with \texttt{-\/-use-alt-text-for-images}.
+\item
+  \texttt{del}/\texttt{s}/\texttt{strike} and \texttt{text-decoration:\ line-through} → \texttt{\textasciitilde{}\textasciitilde{}text\textasciitilde{}\textasciitilde{}} in GFM
+  mode. CSS underline is dropped.
+\item
+  \texttt{sub}, \texttt{sup}, \texttt{mark}, \texttt{ins}, \texttt{u} → raw inline HTML (\texttt{\textless{}sub\textgreater{}}, \texttt{\textless{}sup\textgreater{}}, \ldots)
+  because Markdown has no equivalent. \texttt{vertical-align:\ super\textbar{}sub} emits the
+  same raw tags for styled spans.
+\item
+  \texttt{ruby}/\texttt{rt} → raw \texttt{\textless{}ruby\textgreater{}} HTML; \texttt{rp} fallback text is suppressed in
+  Markdown mode.
+\item
+  \texttt{math} → raw \texttt{\textless{}math\textgreater{}} HTML with scripts, event handlers and external URLs
+  removed.
+\item
+  \texttt{svg} → raw \texttt{\textless{}svg\textgreater{}} HTML when the subtree has visible text; image-only SVG
+  wrappers are skipped.
+\item
+  \texttt{q} → double quotes around the content.
+\item
+  \texttt{script}, \texttt{style}, \texttt{head}, \texttt{title}, \texttt{meta}, \texttt{link}, \texttt{base}, \texttt{template},
+  \texttt{noscript} → skipped.
+\end{itemize}
+
+\subsection{Escaping}\label{escaping}
+
+GFM mode escapes only characters that can change structure:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\textbackslash{}}, \texttt{\textasciigrave{}}, \texttt{*}, \texttt{\_}, \texttt{{[}}, \texttt{{]}}, \texttt{\textless{}}, \texttt{\textgreater{}}
+\item
+  \texttt{\#}, \texttt{+}, \texttt{-}, \texttt{=} at the beginning of a line
+\item
+  ordered-list markers (\texttt{1.}, \texttt{2)}) at the beginning of a line
+\item
+  \texttt{!} before \texttt{{[}}
+\item
+  \texttt{\textasciitilde{}} when it could open strikethrough
+\item
+  \texttt{\textbar{}} inside table cells
+\end{itemize}
+
+Code spans choose a backtick fence longer than any run in the content and add
+padding when the content starts or ends with a backtick.
+
+Parentheses are \textbf{not} escaped, unlike calibre. Calibre-compat mode uses
+calibre\textquotesingle s broader set: \texttt{\textbackslash{}\ } \texttt{\textasciigrave{}} \texttt{*\ \_\ \{\ \}\ {[}\ {]}\ (\ )\ \#\ +\ !}.
+
+\subsection{Whitespace}\label{whitespace}
+
+\begin{itemize}
+\tightlist
+\item
+  Source whitespace is collapsed to single spaces, except in \texttt{pre} and the
+  preserving \texttt{white-space} values.
+\item
+  \texttt{pre}, \texttt{pre-wrap} and \texttt{break-spaces} preserve newlines as hard breaks and
+  runs of spaces as \texttt{\&nbsp;}. \texttt{pre-line} collapses spaces but keeps newlines.
+  \texttt{nowrap} collapses like \texttt{normal}; wrapping is a layout concern and is not
+  represented in the text output.
+\item
+  \texttt{text-transform} uppercases, lowercases or capitalizes ASCII letters.
+  \texttt{capitalize} treats apostrophes as word-internal, so \texttt{don\textquotesingle{}t} becomes
+  \texttt{Don\textquotesingle{}t}.
+\item
+  Leading spaces after block starts and list markers are removed.
+\item
+  Runs of three or more newlines are collapsed outside fenced code. Blank lines
+  inside fenced code are preserved.
+\item
+  Hard-break trailing spaces are preserved and hard-break lines are not
+  rewrapped by \texttt{-\/-max-line-length}.
+\item
+  The output ends with exactly one blank line.
+\end{itemize}
+
+\subsection{Fixed layout}\label{fixed-layout}
+
+For \texttt{rendition:layout=pre-paginated} books, positioned text is reconstructed:
+
+\begin{itemize}
+\tightlist
+\item
+  the full-page image is emitted first;
+\item
+  visual lines are grouped and reflowed into paragraphs;
+\item
+  font size/weight infer heading levels (\texttt{h1}/\texttt{h2}/\texttt{h3});
+\item
+  title pages use \texttt{h1} for the main title and \texttt{h2} for the subtitle;
+\item
+  bullets with a hanging indent become list items;
+\item
+  text tables become GFM tables;
+\item
+  independent columns are read top-to-bottom, and row-aligned contents pages
+  become list entries with page numbers;
+\item
+  page numbers and repeated running headers are removed from the text layer;
+\item
+  verse keeps hard breaks; ASCII art keeps a fenced block.
+\end{itemize}
+
+If the geometry is ambiguous, the normal DOM renderer is used instead. Complex
+infographics and charts are linearized as readable text; the page image remains
+the visual authority. The text layer is not OCR.
+
+\subsection{Fixed-layout limits}\label{fixed-layout-limits}
+
+\begin{itemize}
+\tightlist
+\item
+  A line that crosses a column boundary may be placed at the start of the next
+  column.
+\item
+  A page that mixes single-column prose with a two-column block can linearize
+  imperfectly. The page image preserves the original.
+\item
+  Tables that exist only inside an image are not reconstructed.
+\end{itemize}
+
+\subsection{Inline TOC}\label{inline-toc}
+
+\texttt{-\/-inline-toc} prepends a nested list from the EPUB2 NCX or EPUB3 navigation
+document. Entries are titles only (no links), because source anchors are not
+preserved in the standalone Markdown. If the book has no NCX/nav, no TOC is
+inserted.
+
+\subsection{Front matter}\label{front-matter}
+
+\texttt{-\/-markdown-front-matter} prepends YAML:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{{-}{-}{-}}
+\FunctionTok{title}\KeywordTok{:}\AttributeTok{ }\StringTok{"Book"}
+\FunctionTok{authors}\KeywordTok{:}
+\AttributeTok{  }\KeywordTok{{-} }\StringTok{"Author"}
+\FunctionTok{language}\KeywordTok{:}\AttributeTok{ }\StringTok{"en"}
+\PreprocessorTok{{-}{-}{-}}
+\end{Highlighting}
+\end{Shaded}
+
+The front matter values are quoted and backslash/quote-escaped.
+
+\subsection{Output layout}\label{output-layout}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{.txtz}: \texttt{index.txt} + \texttt{images/} + \texttt{metadata.opf}
+\item
+  \texttt{.md}: \texttt{\textless{}name\textgreater{}.md} + \texttt{\textless{}name\textgreater{}\_images/}
+\end{itemize}
+
+Image references always use the same sorted manifest order. Unused images are
+not written.
+
+\end{document}

@@ -1,0 +1,1099 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Roadmap}\label{roadmap}
+
+Milestones have exit criteria, not dates. This file is the single source of truth
+for scope and status. \texttt{.opencode/todo.md} is execution detail, not a second
+roadmap.
+
+\textbf{The engine is not a complete calibre port.} M0, M1, M2, M7 and M8 are done.
+M3--M6 are the format tracks; M11--M16 are the quality, tooling and application
+tracks. All items in this file are in scope. Sequence is dependency-driven, not
+priority-driven. M9 and M10 are historical internal optimization passes recorded
+in \texttt{.opencode/status.md}; new roadmap work starts at M11.
+
+\subsection{Status at a glance}\label{status-at-a-glance}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Milestone & Scope & Status \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+M0 --- Foundation & Repository, build, tests, docs & \textbf{Done} \\
+M1 --- EPUB → TXT/TXTZ/Markdown baseline & Working vertical slice & \textbf{Done} \\
+M2 --- EPUB → Markdown, polished & Quality, fidelity, conformance, hardening & \textbf{Done} \\
+M7 --- CSS style fidelity & Cascade, media, shorthands, custom properties & \textbf{Done} \\
+M8 --- Format fidelity and fixed layout & Block hygiene, geometry reconstruction, page images & \textbf{Done} \\
+M13 --- Engineering baseline & CI, limits, API, packaging, measurement & Planned, first \\
+M11 --- Converter quality & Links, TOC, chapters, metadata, output shapes & Planned \\
+M12 --- Rendering fidelity & CSS, layout, SVG, EPUB3 semantics & Planned \\
+M14 --- Inspection and validation & \texttt{ce-inspect}, \texttt{ce-check} & Planned \\
+M15 --- Index and automation & Index/search, batch, diff, serve & Planned \\
+M4 --- EPUB/KEPUB output & EPUB 3 writer, polish, split, merge & Planned \\
+M3 --- More inputs & HTML/TXT/FB2/DOCX & Planned \\
+M6 --- PDF and comics & Poppler-based PDF input, CBZ/CBR & Planned \\
+M5 --- Kindle formats & MOBI/AZW3 input and output & Planned, last format \\
+M16 --- Application layer & Catalog DB, viewer, bindings & Planned, last \\
+\end{longtable}
+}
+
+\subsection{Optimization contract}\label{optimization-contract}
+
+Every item starts with a measurement and a test, not with code. A section is
+only \texttt{optimized} when every item in it is \texttt{verified} and the section evidence is
+recorded in the tracking table.
+
+\subsubsection{Status vocabulary}\label{status-vocabulary}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Status & Meaning \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{todo} & Not started. \\
+\texttt{red} & Baseline recorded and a failing test, fixture or benchmark committed. \\
+\texttt{green} & The targeted test passes; implementation is local to the item. \\
+\texttt{verified} & Release and dev suites, conformance/golden/determinism checks and sanitizer runs pass. \\
+\texttt{optimized} & Verified, benchmark target met where applicable, docs and option matrix updated. \\
+\texttt{blocked} & Waiting on a dependency or a decision; the blocker is written down. \\
+\end{longtable}
+}
+
+\subsubsection{Definition of optimized}\label{definition-of-optimized}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Baseline.} Record the command, input, output hash, elapsed time and peak RSS.
+\item
+  \textbf{Regression test.} A unit, golden, conformance, CLI or fuzz case must fail before the change.
+\item
+  \textbf{Implementation.} Smallest change that passes the test; no unrelated refactor.
+\item
+  \textbf{Verification.} \texttt{ctest\ -\/-preset\ release}, \texttt{ctest\ -\/-preset\ dev}, plus the relevant conformance, golden or synthetic check.
+\item
+  \textbf{Evidence.} Test names, commands, hashes and before/after numbers go in the tracking table or a linked file.
+\item
+  \textbf{Docs.} Update \texttt{docs/markdown-quality.md}, \texttt{docs/compatibility.md} or \texttt{docs/formats.md} in the same change.
+\end{enumerate}
+
+Phase 0 gate: M13\textquotesingle s C1, C2, C5, C6 and C7 must be green before any feature item
+in M11, M12, M14, M15 or M4 starts.
+
+\subsubsection{Test gate by area}\label{test-gate-by-area}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Area & Required gate \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Parser/reader & Unit test in \texttt{tests/unit}, fuzz smoke, conformance text parity \\
+Renderer & Golden corpus, \texttt{tools/validate-markdown.sh}, text-coverage test \\
+CSS & \texttt{tests/unit/test\_css*}, synthetic \texttt{formatting.epub} \\
+Fixed layout & \texttt{tests/unit/test\_layout.cpp}, \texttt{layout.epub} golden \\
+CLI/options & \texttt{tools/check-cli.sh}, option/docs sync test \\
+Writer/format & Round-trip fixture, calibre read-back, optional \texttt{epubcheck} \\
+Tools/API & CLI fixture tests, JSON schema test, exit-code test \\
+Performance & \texttt{tools/bench.sh}, peak RSS, deterministic output hash \\
+Security & Zip-bomb/path-traversal tests, resource-limit tests, fuzz smoke \\
+\end{longtable}
+}
+
+\subsection{Optimization tracking}\label{optimization-tracking}
+
+A section is \texttt{optimized} only when every item in it is \texttt{verified} and the
+evidence is recorded. Update this table only with evidence; an empty box is not
+progress.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llllllllll@{}}
+\toprule\noalign{}
+Section & Milestone & Items & Owner & Baseline & Test & Impl & Verified & Optimized & Evidence \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Engineering baseline & M13 & C1--C9 & --- & {[} {]} & {[} {]} & {[} {]} & {[} {]} & {[} {]} & --- \\
+Converter quality & M11 & A1--A12 & --- & {[} {]} & {[} {]} & {[} {]} & {[} {]} & {[} {]} & --- \\
+Rendering fidelity & M12 & B1--B8 & --- & {[} {]} & {[} {]} & {[} {]} & {[} {]} & {[} {]} & --- \\
+Inspection/validation & M14 & D1--D2 & --- & {[} {]} & {[} {]} & {[} {]} & {[} {]} & {[} {]} & --- \\
+Index/automation & M15 & D3--D6 & --- & {[} {]} & {[} {]} & {[} {]} & {[} {]} & {[} {]} & --- \\
+EPUB toolchain & M4 & E1--E2 & --- & {[} {]} & {[} {]} & {[} {]} & {[} {]} & {[} {]} & --- \\
+More inputs & M3 & E3 & --- & {[} {]} & {[} {]} & {[} {]} & {[} {]} & {[} {]} & --- \\
+PDF/comics & M6 & E4 & --- & {[} {]} & {[} {]} & {[} {]} & {[} {]} & {[} {]} & --- \\
+Kindle & M5 & E5 & --- & {[} {]} & {[} {]} & {[} {]} & {[} {]} & {[} {]} & --- \\
+Application layer & M16 & E6 & --- & {[} {]} & {[} {]} & {[} {]} & {[} {]} & {[} {]} & --- \\
+\end{longtable}
+}
+
+\subsubsection{Measurement ledger}\label{measurement-ledger}
+
+C7 owns the canonical baseline. Record the raw command, output hash, time and
+peak RSS with \texttt{tools/bench.sh}. Until C7, the latest numbers in
+\texttt{.opencode/status.md} are the reference; re-record them before using them as an
+optimization claim.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llllll@{}}
+\toprule\noalign{}
+Corpus & Command & Time & Peak RSS & Output hash & Date \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+MEE Level 1 fixed layout & \texttt{tools/bench.sh} & \textasciitilde133 ms & \textasciitilde14.4 MB & record & 2026-11-04 \\
+Team Teaching & \texttt{tools/bench.sh} & \textasciitilde60 ms & \textasciitilde17.0 MB & record & 2026-11-04 \\
+Quick-start corpus & \texttt{tools/check-all.sh} & record & record & record & --- \\
+\end{longtable}
+}
+
+\subsection{Delegation lanes}\label{delegation-lanes}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Lane & Owns & Notes \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+L1 Core I/O & \texttt{src/core/\{crc32,encoding,error,log,url,zip\}.cpp}, matching headers & ZIP, encoding, paths, errors \\
+L2 EPUB reader & \texttt{src/formats/epub.cpp}, \texttt{include/ce/epub.hpp} & Read-only \texttt{Book} model \\
+L3 HTML/CSS & \texttt{src/core/\{html,css\}.cpp}, matching headers & Lexbor, cascade, computed style \\
+L4 Renderers/layout & \texttt{src/output/*}, \texttt{include/ce/markdown.hpp}, \texttt{include/ce/txtz.hpp} & Markdown, text, layout, writers \\
+L5 CLI/tools & \texttt{src/cli/main.cpp}, \texttt{tools/*}, \texttt{scripts/*} & Options, scripts, harness \\
+L6 Tests/corpus & \texttt{tests/*} & Unit, golden, conformance, fuzz \\
+L7 Docs & \texttt{docs/*}, \texttt{README.md} & Contract and option matrix \\
+L8 EPUB writer & New files under \texttt{src/formats/}, new headers & Created in M4 \\
+\end{longtable}
+}
+
+Rules:
+
+\begin{itemize}
+\tightlist
+\item
+  One agent owns a lane at a time. L6 and L7 can run alongside any lane.
+\item
+  Cross-lane interface changes: Commander edits the interface first, then agents work.
+\item
+  Workers do not edit \texttt{ROADMAP.md}; they return evidence and Commander updates the tracking table.
+\item
+  A worker that needs a new dependency, public API change or output change stops and reports it.
+\end{itemize}
+
+\subsection{M0 --- Foundation (done)}\label{m0--foundation-done}
+
+\begin{itemize}
+\tightlist
+\item
+  Git repository, pinned submodules, CMake + Ninja presets
+\item
+  \texttt{ce\_core} library, CLI skeleton, option registry, logging
+\item
+  Unit test target with Catch2
+\item
+  AGENTS/README/ROADMAP and docs
+\item
+  Done when \texttt{cmake\ -\/-build\ -\/-preset\ release} and \texttt{ctest\ -\/-preset\ release} pass.
+\end{itemize}
+
+\subsection{M1 --- EPUB → TXT/TXTZ/Markdown baseline (done)}\label{m1--epub--txttxtzmarkdown-baseline-done}
+
+Implemented and verified:
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  ZIP reader/writer and EPUB container reader
+\item[$\boxtimes$]
+  OPF2/OPF3 metadata, manifest, spine, guide, cover
+\item[$\boxtimes$]
+  XHTML parsing via lexbor
+\item[$\boxtimes$]
+  CSS parser, selector matching, computed-style subset
+\item[$\boxtimes$]
+  Markdown renderer: headings, paragraphs, emphasis, lists, blockquotes,
+  code, links, images, tables, rules, scene-break margins
+\item[$\boxtimes$]
+  Plain text renderer
+\item[$\boxtimes$]
+  TXTZ writer with \texttt{index.txt}, \texttt{images/}, \texttt{metadata.opf}
+\item[$\boxtimes$]
+  Markdown bundle writer (\texttt{.md} + sidecar image directory)
+\item[$\boxtimes$]
+  YAML front matter
+\item[$\boxtimes$]
+  DRM rejection
+\item[$\boxtimes$]
+  NCX/EPUB3 nav parsing and inline TOC
+\item[$\boxtimes$]
+  Deterministic ZIP timestamps
+\item[$\boxtimes$]
+  \texttt{-\/-debug-pipeline} raw input/final text dump
+\item[$\boxtimes$]
+  Unit tests for EPUB, CSS, Markdown, options and URLs
+\item[$\boxtimes$]
+  Conformance harness script and manual quick-start/MEE comparison
+\item[$\boxtimes$]
+  Benchmark script (\texttt{tools/bench.sh})
+\end{itemize}
+
+Evidence:
+
+\begin{itemize}
+\tightlist
+\item
+  Release and ASan/UBSan builds pass.
+\item
+  M1 baseline: \texttt{ctest} 9/9. Current suite: 20/20, including the quick-start
+  conformance test.
+\item
+  LeakSanitizer clean on quick-start conversion.
+\item
+  MEE book: \textasciitilde0.10 s, 118 images, \textasciitilde3.0 MB TXTZ; calibre 9.14 takes minutes.
+\item
+  Deterministic TXTZ: repeated runs have identical SHA-256.
+\item
+  All six calibre quick-start books pass visible-text and image-hash parity;
+  remaining differences are whitespace, blank-line policy and TOC marker
+  spacing.
+\end{itemize}
+
+M1 limitations, resolved during M2:
+
+\begin{itemize}
+\tightlist
+\item
+  The conformance corpus is committed under \texttt{tests/corpus}; synthetic cases are
+  in \texttt{tests/corpus/synthetic}.
+\item
+  \texttt{-\/-markdown-compat=calibre} is structural, not byte-identical.
+\item
+  RSS on a \textasciitilde100 MB corpus was not measured.
+\item
+  \texttt{-\/-max-line-length} is implemented with \texttt{-\/-force-max-line-length}.
+\end{itemize}
+
+\subsection{M2 --- EPUB → Markdown, polished (done)}\label{m2--epub--markdown-polished-done}
+
+\textbf{Goal:} make EPUB to Markdown the production-quality path. Correct text,
+correct structure, valid Markdown, honest options, robust failure modes.
+
+\subsubsection{M2.1 --- Quality contract and corpus}\label{m21--quality-contract-and-corpus}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  Define the Markdown quality contract in \texttt{docs/markdown-quality.md}
+\item[$\boxtimes$]
+  Commit small redistributable EPUB corpus cases (quick-start set)
+\item[$\boxtimes$]
+  Add synthetic cases for footnotes, definitions, tables, figures, ruby,
+  math, SVG, encodings, malformed XHTML and DRM
+  (\texttt{tests/corpus/synthetic}, \texttt{tests/unit})
+\item[$\boxtimes$]
+  Record normalized calibre 9.14 outputs, image hashes and metadata
+\item[$\boxtimes$]
+  Upgrade \texttt{tools/conformance.sh}: retain failed work dirs, compare image
+  hashes and metadata, support strict, text-only and recorded modes
+\item[$\boxtimes$]
+  Add conformance checks that do not require calibre
+  (\texttt{-\/-recorded} plus a CTest case)
+\end{itemize}
+
+\subsubsection{M2.2 --- Encoding and text correctness}\label{m22--encoding-and-text-correctness}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  Detect BOM, XML declaration and HTML \texttt{\textless{}meta\ charset\textgreater{}}
+\item[$\boxtimes$]
+  Support explicit \texttt{-\/-input-encoding}
+\item[$\boxtimes$]
+  Add Windows-1252/Latin-1 fallback for declared legacy content
+\item[$\boxtimes$]
+  Add a visible-text coverage test that catches silent text loss
+  (calibre quick-start corpus, \texttt{-\/-text} comparison)
+\item[$\boxtimes$]
+  Decide and test the \texttt{linear="no"} spine policy (include non-linear items)
+\item[$\boxtimes$]
+  Normalize or preserve NBSP/soft hyphen deliberately (preserve both)
+\end{itemize}
+
+\subsubsection{M2.3 --- Semantic structures}\label{m23--semantic-structures}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  Same-document GFM footnotes with global numbering
+\item[$\boxtimes$]
+  Footnotes in separate spine documents
+\item[$\boxtimes$]
+  Definition lists
+\item[$\boxtimes$]
+  Complex tables: HTML fallback instead of flattened text (superseded by
+  the semantic table renderer, M17)
+\item[$\boxtimes$]
+  Figures and captions
+\item[$\boxtimes$]
+  \texttt{sub}, \texttt{sup}, \texttt{ruby}, \texttt{mark}, \texttt{ins}
+\item[$\boxtimes$]
+  MathML and inline SVG: preserve as raw HTML or document the loss
+\item[$\boxtimes$]
+  Internal links: drop them, matching calibre, and document the decision
+\item[$\boxtimes$]
+  Inline TOC links only if real anchors exist; otherwise keep titles
+\end{itemize}
+
+\subsubsection{M2.4 --- Markdown correctness}\label{m24--markdown-correctness}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  Escape \texttt{\textasciitilde{}}, \texttt{\textbar{}}, \texttt{=}, leading ordered-list numbers and code-span backticks
+\item[$\boxtimes$]
+  Fix nested emphasis around whitespace
+\item[$\boxtimes$]
+  Validate links, image alt text and YAML front matter
+\item[$\boxtimes$]
+  Define the blank-line/trailing-space policy for calibre mode
+\item[$\boxtimes$]
+  Validate output with \texttt{pandoc} or \texttt{cmark} in the dev check script
+\item[$\boxtimes$]
+  Keep GFM as the default quality mode; calibre mode is compatibility only
+\end{itemize}
+
+\subsubsection{M2.5 --- CSS and rendering semantics}\label{m25--css-and-rendering-semantics}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \texttt{text-transform}
+\item[$\boxtimes$]
+  \texttt{white-space}
+\item[$\boxtimes$]
+  \texttt{list-style-type}
+\item[$\boxtimes$]
+  \texttt{page-break-before} / \texttt{page-break-after} (documented as dropped)
+\item[$\boxtimes$]
+  Pseudo-element \texttt{content}: implement common cases or document the limitation
+\item[$\boxtimes$]
+  Preserve \texttt{display:none} / \texttt{visibility:hidden} behavior under all changes
+\end{itemize}
+
+\subsubsection{M2.6 --- CLI options}\label{m26--cli-options}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \texttt{-\/-max-line-length} / \texttt{-\/-force-max-line-length}
+\item[$\boxtimes$]
+  \texttt{-\/-extra-css}
+\item[$\boxtimes$]
+  \texttt{-\/-filter-css}
+\item[$\boxtimes$]
+  \texttt{-\/-smarten-punctuation}, \texttt{-\/-remove-paragraph-spacing},
+  \texttt{-\/-insert-blank-line}: rejected explicitly
+\item[$\boxtimes$]
+  \texttt{-\/-search-replace}: rejected explicitly
+\item[$\boxtimes$]
+  Remove Textile from advertised choices; keep an explicit rejection
+\end{itemize}
+
+\subsubsection{M2.7 --- Robustness and performance}\label{m27--robustness-and-performance}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  Fuzz targets for OPF and XHTML input (\texttt{tests/fuzz}, opt-in)
+\item[$\boxtimes$]
+  Zip-slip, zip-bomb, truncated ZIP and encrypted-entry tests
+\item[$\boxtimes$]
+  Missing manifest item, empty spine and DRM rejection tests
+\item[$\boxtimes$]
+  Record MEE time and RSS; keep time below \textasciitilde0.5 s
+\item[$\boxtimes$]
+  Deterministic output check across repeated runs
+\item[$\boxtimes$]
+  No debug dump may write outside its target directory
+\end{itemize}
+
+\subsubsection{M2.8 --- Release gate}\label{m28--release-gate}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  Update README, ROADMAP, architecture, formats, Markdown and compatibility docs
+\item[$\boxtimes$]
+  Remove stale claims about inline TOC, deterministic ZIP and EPUB3 nav
+\item[$\boxtimes$]
+  Release build + \texttt{ctest\ -\/-preset\ release} green
+\item[$\boxtimes$]
+  ASan/UBSan build + \texttt{ctest\ -\/-preset\ dev} green
+\item[$\boxtimes$]
+  Bump version to \texttt{0.2.0}
+\end{itemize}
+
+\subsubsection{M2 exit criteria}\label{m2-exit-criteria}
+
+\begin{itemize}
+\tightlist
+\item
+  No visible text loss and correct reading order on the whole corpus.
+\item
+  Headings, lists, tables, quotes, code, images, links, footnotes and
+  definition lists are preserved or have a documented, tested policy.
+\item
+  All six quick-start books pass visible-text and image-hash parity; every
+  remaining formatting difference is documented.
+\item
+  Output parses as GFM; no broken escaping, links or image references.
+\item
+  Every advertised option either works or is rejected with a clear error.
+\item
+  Malformed/fuzzed inputs never crash; DRM is rejected.
+\item
+  MEE stays under \textasciitilde0.5 s; memory and determinism are recorded.
+\item
+  Docs match behavior.
+\end{itemize}
+
+Evidence (0.2.0):
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{ctest\ -\/-preset\ release} and \texttt{ctest\ -\/-preset\ dev}: 53/53.
+\item
+  Six quick-start books: visible-text parity, image hashes and pandoc parse.
+\item
+  Synthetic corpus golden markers pass.
+\item
+  MEE: 97--99 ms, \textasciitilde14 MB peak RSS, 118 images.
+\item
+  Deterministic TXTZ check passes.
+\item
+  \texttt{fuzz\_html}/\texttt{fuzz\_epub} smoke runs complete without a crash.
+\end{itemize}
+
+\subsection{M8 --- Format fidelity and fixed layout (done)}\label{m8--format-fidelity-and-fixed-layout-done}
+
+\textbf{Goal:} make the Markdown the best reader-facing representation of the book,
+not a calibre-compatible dump.
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  One blank line between structural blocks; no margin-derived blank
+  paragraphs
+\item[$\boxtimes$]
+  Spacer and \texttt{\textless{}br\textgreater{}}-only blocks dropped; edge breaks trimmed; fenced code
+  blank lines preserved
+\item[$\boxtimes$]
+  Multi-paragraph and nested list items with marker-width continuation
+  indentation
+\item[$\boxtimes$]
+  Inline Markdown in simple table cells and definition terms; raw inline
+  markup in HTML table fallback
+\item[$\boxtimes$]
+  \texttt{rendition:layout=pre-paginated} metadata and geometry detection
+\item[$\boxtimes$]
+  Positioned text reconstructed into paragraphs, headings, lists and tables
+\item[$\boxtimes$]
+  Title pages: title \texttt{h1}, subtitle \texttt{h2}, other groups plain paragraphs
+\item[$\boxtimes$]
+  Column-aware reading order for indexes and row-aware contents pages
+\item[$\boxtimes$]
+  Page numbers and repeated running headers removed from the text layer
+\item[$\boxtimes$]
+  Full-page images kept in source order before reconstructed text
+\item[$\boxtimes$]
+  Conservative verse detection and fenced code for exact indentation
+\item[$\boxtimes$]
+  \texttt{layout.epub} and \texttt{formatting.epub} synthetic cases, goldens and unit
+  tests
+\item[$\boxtimes$]
+  Release/dev suites, golden and synthetic checks, MEE benchmark
+  (\textasciitilde0.17 s, \textasciitilde14.7 MB RSS)
+\end{itemize}
+
+Limitations: fixed-layout reconstruction is geometric; a page mixing
+single-column prose with a multi-column block can linearize imperfectly, and
+complex infographics become readable text blocks rather than reconstructed
+graphics. No OCR.
+
+\subsection{M13 --- Engineering baseline (planned, first)}\label{m13--engineering-baseline-planned-first}
+
+\textbf{Goal:} make optimization measurable and safe. No feature milestone starts
+before C1, C2, C5, C6 and C7 are green.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+ID & Item & Depends & Test gate & Status \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+C1 & Audit and enforce resource limits: ZIP entries, aggregate uncompressed bytes, spine items, image count, CSS size/rules, DOM/XML depth and node count & --- & Zip-bomb, huge-spine, deep-nesting and deep-CSS tests; fuzz smoke & todo \\
+C1a & DOM/XML depth (512) and node-count (500k) limits; iterative parse-boundary validation; \texttt{LimitError} & --- & 10k/100k nesting regression; ASan; fuzz & done \\
+C2 & CI: release + dev, ctest, ASan/UBSan, clang, fuzz smoke & --- & CI workflow on push and pull request & todo \\
+C3 & Stable \texttt{ce\_core} API, installed headers, pkg-config/CMake export & C2 & Header install test; ABI smoke test; sample consumer & todo \\
+C4 & Batch/parallel conversion with deterministic per-file output, skip unchanged, summary & C1 & CLI fixture; repeated-run hash; failure isolation & todo \\
+C5 & Machine-readable errors/progress: file, spine index, selector; \texttt{-\/-quiet}, timings & --- & JSON schema test; CLI exit-code test & todo \\
+C6 & Option/docs sync test; generate the compatibility table from the registry & --- & \texttt{-\/-help} versus \texttt{docs/compatibility.md} check & todo \\
+C7 & Expand corpus and benchmarks beyond MEE/quick-start; track time and RSS per format & C2 & \texttt{tools/bench.sh}; recorded baseline table & todo \\
+C8 & Split \texttt{markdown.cpp} (122K) and \texttt{css.cpp} (72K) into modules without behavior changes & C2 & Build plus full test suite; output hashes unchanged & todo \\
+C9 & Packaging: man page, pkg-config, release artifacts; keep \texttt{install()} working & C3 & Clean-prefix install and run test & todo \\
+\end{longtable}
+}
+
+Exit criteria: CI is green on GCC release/dev plus one clang build; limits are
+tested; install and man page work from a clean prefix; every CLI option is
+covered by the docs-sync test; the benchmark corpus has before/after numbers.
+
+\subsubsection{M13.1 --- Compression and hot-path performance (done, 2026-11-04)}\label{m131--compression-and-hot-path-performance-done-2026-11-04}
+
+\textbf{Goal:} replace miniz\textquotesingle s DEFLATE/CRC hot paths with zlib-ng and remove
+measurable C++ allocation and algorithm overhead. Output text must stay
+byte-identical; TXTZ compressed bytes may change when the compressor changes.
+
+The C/assembly decision is settled: zlib-ng is a C library called from the C++
+pipeline. This is the right split. The project does not get faster by rewriting
+the parser/renderer in C, and hand-written assembly stays out of the main path.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+ID & Item & Depends & Test gate & Status \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+P0 & \texttt{tools/bench.py} + \texttt{profile} preset: median/p95, peak RSS, recorded baseline & --- & JSON output; before/after table in status & done \\
+P1 & Pin zlib-ng 2.3.3; raw inflate/deflate/verify wrapper; hardware CRC & --- & CRC vector; raw round-trip; corrupt/truncated stream; fuzz & done \\
+P2 & Use zlib-ng for TXTZ text compression, image inflation and CRC verification & P1 & Extracted text/images unchanged; deterministic TXTZ; benchmark & done \\
+P3 & CSS hot path: insertion sort, map/vector reserve, reusable scratch strings & P0 & CSS unit suite; output hashes unchanged; benchmark & done \\
+P4 & Markdown/Book hot path: style-signature compare, output reserve, manifest indexes; memoize visible-content checks if profiled & P0 & Golden/determinism; benchmark & done \\
+P5 & Depth/node limits and iterative XML/HTML traversals (C1a) & --- & 10k/100k nesting regression; ASan; fuzz & done \\
+\end{longtable}
+}
+
+\paragraph{P1/P2 integration notes}\label{p1p2-integration-notes}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{third\_party/zlib-ng} at tag \texttt{2.3.3}, license zlib, static build,
+  \texttt{ZLIB\_COMPAT=OFF}, runtime CPU dispatch on, native instructions off.
+\item
+  \texttt{ce::crc32} keeps its public signature and switches to \texttt{zng\_crc32\_z}.
+\item
+  \texttt{decoded\_bytes()}/\texttt{verify()} use raw inflate (\texttt{-MAX\_WBITS}); verification
+  streams through a 64 KiB buffer so peak RSS does not grow. Abort when output
+  exceeds the ZIP-declared size.
+\item
+  \texttt{ZipWriter::add\_bytes} compresses text with zlib-ng, computes the CRC, and
+  writes the payload with \texttt{MZ\_ZIP\_FLAG\_COMPRESSED\_DATA}; stored input and
+  already-compressed images keep their raw path.
+\item
+  Compression level stays 3 unless the benchmark shows a better size/time
+  trade-off. \texttt{-\/-deterministic} must remain byte-identical across repeated runs.
+\end{itemize}
+
+\paragraph{P3/P4 evidence rule}\label{p3p4-evidence-rule}
+
+Land a fix only when the benchmark or profile shows a repeatable win. Record
+the before/after median and p95 in \texttt{.opencode/status.md}. The baseline is the
+2026-11-04 tree: MEE TXTZ \textasciitilde53--62 ms / \textasciitilde17 MB RSS, \texttt{render\_common} and miniz
+DEFLATE dominating TXTZ CPU, CSS selector matching and per-node sorts
+dominating CSS setup.
+
+Result on the same tree (MEE, 9 runs, 2 warmups):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Format & Before & After & Peak RSS \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+TXTZ & 54.4 ms & 40--45 ms & 16.9 → 17.4 MB \\
+MD & 44.8 ms & 41--44 ms & 18.1 → 18.3 MB \\
+TXT & 30.0 ms & \textasciitilde30.5 ms & 12.0 → 12.1 MB \\
+\end{longtable}
+}
+
+Extracted text and image bytes are identical. Level 1/2 Markdown also dropped
+from \textasciitilde115/116 ms to \textasciitilde98--109 ms. The remaining fixed-layout time is CSS parsing and
+layout geometry; visible-content/compute memoization was profiled and deferred.
+
+\subsection{M11 --- Converter quality and output shapes (planned)}\label{m11--converter-quality-and-output-shapes-planned}
+
+\textbf{Goal:} close the remaining reader-facing and CLI gaps and add useful output
+shapes without weakening the default quality contract.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+ID & Item & Depends & Test gate & Status \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A1 & Internal links behind \texttt{-\/-keep-internal-links}: explicit anchors, cross-document targets and stable output-path mapping & --- & CLI fixture with two spine docs and an anchor; golden links; \texttt{-\/-keep-links} interaction & todo \\
+A2 & Auto TOC from headings when NCX/nav is missing (\texttt{-\/-use-auto-toc}, \texttt{-\/-toc-threshold}) & --- & Synthetic EPUB with headings and no nav; golden TOC; \texttt{-\/-inline-toc} & todo \\
+A3 & Chapter shaping: \texttt{-\/-chapter} XPath through pugixml, \texttt{-\/-chapter-mark}, \texttt{-\/-page-breaks-before}; documented Markdown semantics & A2 & XPath fixture; chapter-mark golden; invalid XPath error & todo \\
+A4 & Footnote edge cases: id-less containers, nested notes, duplicate references & --- & Unit and golden cases; text-coverage check & todo \\
+A5 & Cover policy for text outputs: \texttt{-\/-cover}, \texttt{-\/-remove-first-image}; reserve \texttt{-\/-no-default-epub-cover} for M4/E1c & --- & Cover variants golden; no duplicate cover & todo \\
+A6 & Metadata completeness: tags, rating, ISBN, comments, title/author sort & --- & OPF fixture; front-matter golden; \texttt{metadata.opf} & todo \\
+A7 & Implement \texttt{-\/-remove-paragraph-spacing} and \texttt{-\/-insert-blank-line} as explicit opt-ins & --- & CLI fixture; default output hash unchanged; quality contract update & todo \\
+A8 & \texttt{-\/-smarten-punctuation} without corrupting code spans or Markdown delimiters & --- & Unit table for quotes, dashes, ellipses; code-span/Markdown safety golden & todo \\
+A9 & \texttt{-\/-search-replace}: literal first; regex only with a pinned library and documented semantics & --- & Literal CLI test; regex decision record; escaping test & todo \\
+A10 & Per-chapter Markdown: one file per spine/chapter plus manifest and image directory & A1 & Manifest golden; image-path test; per-file parse & todo \\
+A11 & HTMLZ or single-file HTML output; new HTML writer reusing the traversal & --- & ZIP layout golden; HTML parse; image paths & todo \\
+A12 & JSONL structured chunks: heading path, chapter, offsets, text; versioned schema & A10 & JSON schema test; heading-path/offset golden & todo \\
+\end{longtable}
+}
+
+Exit criteria: every A item is \texttt{verified}; default output hashes are unchanged;
+new options appear in \texttt{-\/-help} and \texttt{docs/compatibility.md}; each output shape
+has a fixture and a manifest golden.
+
+\subsection{M12 --- Rendering fidelity (planned)}\label{m12--rendering-fidelity-planned}
+
+\textbf{Goal:} reduce the documented CSS and layout gaps without inventing structure
+the source does not contain.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+ID & Item & Depends & Test gate & Status \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+B1 & Evaluate \texttt{::before}/\texttt{::after} \texttt{content} for counters, bullets and quotes & --- & Synthetic \texttt{pseudo.epub}; golden; \texttt{display:none} interaction & todo \\
+B2 & Evaluate \texttt{calc()}; resolve percentage margins/offsets against a known page box & --- & CSS unit tests; \texttt{layout.epub} golden & todo \\
+B3 & Unicode \texttt{text-transform}; decide utf8proc/ICU or generated tables & --- & Unit table for non-ASCII case mapping; dependency record & todo \\
+B4 & Decide underline and small-caps policy: raw HTML or documented drop & --- & Golden case; docs update & todo \\
+B5 & Mixed single-/multi-column fixed-layout pages: improve band detection and reading order & B1, B2 & Layout unit test; synthetic mixed page; benchmark & todo \\
+B6 & Preserve image-only SVG wrappers or extract embedded raster & --- & Golden; image-only SVG fixture & todo \\
+B7 & Fixed-layout tables: spans, nested tables, ragged columns, conservative fallback & --- & Unit and layout golden; no text loss & todo \\
+B8 & EPUB3 page-list/landmarks, multiple rootfiles, accessibility metadata and alt-text audit & --- & Reader tests; conformance; alt-text/structure fixture reused by D2 & todo \\
+\end{longtable}
+}
+
+Exit criteria: every B item is \texttt{verified}; each previously documented
+limitation is either fixed or re-scoped with a test; no visible-text loss on the
+full corpus; fixed-layout goldens remain stable.
+
+\subsection{M14 --- Inspection and validation tools (planned)}\label{m14--inspection-and-validation-tools-planned}
+
+\textbf{Goal:} make the parser useful without converting a file.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+ID & Item & Depends & Test gate & Status \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+D1 & \texttt{ce-inspect\ -\/-json}: metadata, spine, TOC, resources, word count, structure & C5 & JSON schema test; fixture for EPUB2/EPUB3/KEPUB & todo \\
+D2 & \texttt{ce-check}: broken refs, missing resources, scripts, remote resources, zip bombs, oversized assets, alt text; \texttt{-\/-json}, safe \texttt{-\/-fix} & D1 & Fixtures per rule; exit codes 0/1/2; idempotent fix test & todo \\
+\end{longtable}
+}
+
+Exit criteria: JSON output is versioned and schema-tested; \texttt{ce-check} exits
+0/1/2 for clean/warnings/errors; \texttt{-\/-fix} refuses ambiguous repairs and is
+idempotent; fixtures cover every rule.
+
+\subsection{M15 --- Index, automation and server (planned)}\label{m15--index-automation-and-server-planned}
+
+\textbf{Goal:} serve a library, not just a file.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+ID & Item & Depends & Test gate & Status \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+D4 & \texttt{ce-batch}/\texttt{ce-watch}: manifest, idempotency, parallelism, failure isolation & C4 & Repeated-run test; changed-file detection; partial-failure report & todo \\
+D3 & \texttt{ce-index} + \texttt{ce-search}: SQLite FTS5, incremental, content-hash dedupe, snippets with chapter location & D1, D4 & Incremental index test; dedupe test; snippet fixture & todo \\
+D5 & \texttt{ce-diff}: text/structure diff between editions, aligned by chapter/heading & D1 & Known-difference fixture; alignment report & todo \\
+D6 & \texttt{ce-serve}: HTTP/JSON inspection and search; no networking in \texttt{ce\_core} & D1, D3 & Contract test; malformed-request test; no-network core check & todo \\
+\end{longtable}
+}
+
+Exit criteria: batch is idempotent and deterministic; index is incremental and
+deduplicates by content hash; search returns snippets with a chapter location;
+diff aligns by chapter/heading; the server has a documented JSON contract and
+no network code in \texttt{ce\_core}. D3 introduces a pinned SQLite dependency with
+license and \texttt{third\_party/README.md} updates.
+
+\subsection{M3 --- More inputs (planned, after M2)}\label{m3--more-inputs-planned-after-m2}
+
+Every reader returns a normalized \texttt{Book} with XHTML spine items and resources.
+The renderer must not gain format-specific branches.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+ID & Item & Depends & Test gate & Status \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+E3a & HTML input & --- & HTML fixture; conformance text parity & todo \\
+E3b & TXT input with encoding detection and chapter detection & --- & Encoding and chapter fixtures; reflow check & todo \\
+E3c & FB2 input & --- & FB2 fixture; metadata/TOC/body order & todo \\
+E3d & DOCX input & E3a & DOCX fixture; text/order/images & todo \\
+E3e & Plain-text formatting improvements discovered by E3b & E3b & Regression fixture; docs update & todo \\
+\end{longtable}
+}
+
+Textile output stays explicitly rejected unless a concrete request appears.
+
+Exit criteria: each input has a conformance case and reuses the same \texttt{Book}
+model without format-specific branches in the renderer.
+
+\subsection{M4 --- EPUB/KEPUB output (planned)}\label{m4--epubkepub-output-planned}
+
+\textbf{Goal:} turn the extractor into an EPUB toolchain. E1 is the writer; E2 is the
+editing layer on top of it.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+ID & Item & Depends & Test gate & Status \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+E1a & EPUB 3 container, OPF, nav and spine & --- & \texttt{epubcheck} where available; calibre read-back & todo \\
+E1b & XHTML/CSS/resource writer with deterministic paths & E1a & Round-trip text/CSS fixture; hash check & todo \\
+E1c & Images, fonts and obfuscation policy & E1b & Image-hash round-trip; font-policy test & todo \\
+E1d & KEPUB variant & E1b & Kobo read-back; span fixture & todo \\
+E1e & Round-trip suite against calibre & E1a--E1d & Text, image and TOC hashes & todo \\
+E2a & \texttt{ce-polish}: unused resources, CSS merge, metadata jacket & E1e & Before/after size; validity & todo \\
+E2b & \texttt{ce-split}: chapter-level EPUB/Markdown & E1e, A10 & Split manifest; round-trip & todo \\
+E2c & \texttt{ce-merge}: merge with reconstructed TOC & E2b & Merged TOC/text/image check & todo \\
+\end{longtable}
+}
+
+Exit criteria: a valid EPUB 3 that calibre reads back without structural loss;
+a KEPUB that a Kobo reader accepts; round-trip preserves text, images and TOC;
+polish/split/merge are idempotent; font policy is documented. Do not copy
+obfuscated fonts without a correct re-obfuscation policy.
+
+\subsection{M5 --- Kindle formats (planned, last)}\label{m5--kindle-formats-planned-last}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+ID & Item & Depends & Test gate & Status \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+E5a & MOBI input: PalmDOC/HUFF-CDIC & M4 & Text/image round-trip; malformed-input tests & todo \\
+E5b & AZW3/KF8 input & E5a & Round-trip; TOC and metadata & todo \\
+E5c & AZW3 output (writer8-equivalent) & M4, E5b & calibre reader opens; TOC/images preserved & todo \\
+\end{longtable}
+}
+
+Legacy MOBI output only if still wanted.
+
+Exit criteria: AZW3 round-trip preserves text, images and TOC; output opens in
+calibre\textquotesingle s reader. This milestone is larger than M2--M4 combined; do not start it
+before they are stable.
+
+\subsection{M6 --- PDF and comics (planned)}\label{m6--pdf-and-comics-planned}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+ID & Item & Depends & Test gate & Status \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+E4a & PDF input through poppler\textquotesingle s \texttt{pdftohtml}/\texttt{pdftotext} & E3a & Text parity; page order; encrypted-PDF rejection & todo \\
+E4b & CBZ/CBR to EPUB & M4 & Valid image-based EPUB; page order; cover & todo \\
+\end{longtable}
+}
+
+Exit criteria: PDF text extraction reuses the existing reflow/text pipeline and
+comic input produces a valid image-based EPUB. No OCR; scanned PDFs are out of
+scope.
+
+\subsection{M16 --- Application layer (planned, last)}\label{m16--application-layer-planned-last}
+
+\textbf{Goal:} only after the engine and tools are stable, build the application
+surface. This is a product gate, not a continuation by default.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+ID & Item & Depends & Test gate & Status \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+E6a & Library catalog DB: scan, metadata, formats per book, dedupe, OPF cache & M14, M15 & Migration tests; end-to-end scan/index/search & todo \\
+E6b & Minimal viewer/rendering engine: paginated HTML/SVG, fixed layout, accessibility & M4, M12 & Viewer smoke test; keyboard/screen-reader check & todo \\
+E6c & Bindings: C ABI, Python, WASM & C3 & ABI test; binding build in CI; smoke examples & todo \\
+\end{longtable}
+}
+
+Exit criteria: catalog migrations are tested; one end-to-end scan/index/search
+flow works; the viewer passes a smoke and accessibility check; bindings build in
+CI. Do not start before M4, M12, M14 and M15 are stable.
+
+\subsection{Sequencing}\label{sequencing}
+
+\subsubsection{Phase 0 --- Guardrails (start here)}\label{phase-0--guardrails-start-here}
+
+M13: C2 (CI), C1 (limits), C6 (docs sync), C5 (errors/logs), C7 (corpus and
+benchmarks). No feature work merges until CI is green and the baseline table
+has one row per current output format, including output hash, time and RSS.
+
+\subsubsection{Phase 1 --- Converter quality}\label{phase-1--converter-quality}
+
+M11: A2, A4, A5, A6, A7, A9, A1, A3, A8, A10, A11, A12.
+
+\subsubsection{Phase 2 --- Fidelity, parallel with Phase 1 after C2}\label{phase-2--fidelity-parallel-with-phase-1-after-c2}
+
+M12: B1, B2, B3, B4, B6, B7, B8, B5.
+
+\subsubsection{Phase 3 --- Tools}\label{phase-3--tools}
+
+M14: D1, D2.
+
+\subsubsection{Phase 4 --- EPUB writer, parallel lane}\label{phase-4--epub-writer-parallel-lane}
+
+M4: E1a--E1e, then E2a--E2c. The HTML writer from A11 is reused by E1b. Do not
+start E2 before E1e is verified.
+
+\subsubsection{Phase 5 --- Automation}\label{phase-5--automation}
+
+M15: D4, D3, D5, D6. D3 introduces SQLite only after D1 and D4 are stable.
+
+\subsubsection{Phase 6 --- Formats}\label{phase-6--formats}
+
+M3 (E3a--E3e), then M6 (E4a--E4b), then M5 (E5a--E5c). M6 reuses M3\textquotesingle s HTML
+reader and M4\textquotesingle s writer.
+
+\subsubsection{Phase 7 --- Application}\label{phase-7--application}
+
+M16 (E6a--E6c). Product gate: only after M4, M12, M14 and M15 are stable.
+
+\subsubsection{Parallel work rules}\label{parallel-work-rules}
+
+\begin{itemize}
+\tightlist
+\item
+  One agent in L4 (\texttt{src/output}) at a time; renderer and layout changes conflict easily.
+\item
+  L3 (\texttt{src/core/css.cpp}) and L4 must not change computed-style semantics in parallel without a coordinator.
+\item
+  L8 (EPUB writer) is separate from L4; it consumes \texttt{Book} and the HTML writer, and must not add format branches to the renderer.
+\item
+  L6 (tests) and L7 (docs) can run alongside any lane.
+\item
+  M5 Kindle does not start until M3, M4 and M6 are stable.
+\end{itemize}
+
+\subsection{First delegation wave (Phase 0)}\label{first-delegation-wave-phase-0}
+
+These four can start immediately. C2 lands first; C1, C5/C6 and C7 can run in
+parallel once the CI workflow exists.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Wave & Items & Lane & Deliverable \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+W1 & C2 & L5/L6 & CI workflow for release, dev, clang and fuzz smoke; test logs retained \\
+W2 & C1 & L1/L6 & Resource limits with zip-bomb, huge-spine and deep-CSS regression tests \\
+W3 & C5, C6 & L5/L7 & JSON errors/progress, \texttt{-\/-quiet}, timings, option/docs sync test \\
+W4 & C7 & L6/L7 & Benchmark corpus, measurement ledger, before/after procedure \\
+\end{longtable}
+}
+
+Do not start M11, M12, M14, M15 or M4 feature work until W1--W4 are \texttt{verified}.
+
+\subsection{Dependency decisions}\label{dependency-decisions}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Item & Candidate & Rule \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A9 & Literal replacement first; RE2 only if regex is required & No \texttt{std::regex} in the renderer; pin, license and \texttt{NOTICE} entry \\
+B3 & utf8proc preferred; ICU only with a size justification & Pin, license and \texttt{third\_party/README.md} entry \\
+D3 & SQLite amalgamation with FTS5 & Pin the version; do not assume a system SQLite \\
+E3d & Existing miniz + pugixml & No new dependency for DOCX \\
+E4 & poppler CLI tools at runtime & Optional runtime dependency; no build dependency; clear error when missing \\
+E1/E2 & Existing miniz + pugixml & No new dependency for the EPUB writer \\
+\end{longtable}
+}
+
+\subsection{Delegation brief template}\label{delegation-brief-template}
+
+Copy this into the agent prompt:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Agent: Worker / Reviewer / Explorer}
+\NormalTok{Milestone and item: M11/A2}
+\NormalTok{Objective: one sentence.}
+\NormalTok{Owned files: exact paths.}
+\NormalTok{Must not touch: exact paths or lanes.}
+\NormalTok{Depends on: item IDs that must be verified first.}
+\NormalTok{Acceptance: test command, expected result, docs to update.}
+\NormalTok{Evidence: baseline, test names, output hash, benchmark numbers.}
+\NormalTok{Stop condition: report if a new dependency, public API change or output change is needed.}
+\end{Highlighting}
+\end{Shaded}
+
+A worker returns: files changed, commands run, test output, evidence and
+blockers. Commander updates the tracking table and merges only after the gate
+passes.
+
+\subsection{Out of scope}\label{out-of-scope}
+
+PDF output (requires a browser-class renderer), full calibre GUI/device sync and
+content-server parity, online metadata fetching, recipes/news download, font
+subsetting, DRM removal, OCR and scanned PDFs, LIT/LRF/PDB/SNB/RB/CHM/DjVu, and
+full Python-compatible \texttt{-\/-search-replace} regex semantics. M16 is a headless
+catalog and optional minimal viewer, not a calibre GUI clone.
+
+\end{document}

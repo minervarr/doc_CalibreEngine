@@ -1,0 +1,293 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{calibreEngine agent guide}\label{calibreengine-agent-guide}
+
+\subsection{What this project is}\label{what-this-project-is}
+
+A native C++17 reimplementation of the parts of calibre\textquotesingle s \texttt{ebook-convert}
+pipeline that are useful for text extraction. The first milestone is EPUB to
+Markdown/TXT/TXTZ, including images.
+
+This is not a line-by-line translation of calibre. Calibre is the behavioural
+reference and the test oracle; the implementation is a new C++ codebase. The
+Markdown output is the best reader-facing representation of the book, not a
+calibre-compatible dump; calibre parity is compatibility mode only.
+
+\subsection{Build}\label{build}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ submodule update }\AttributeTok{{-}{-}init} \AttributeTok{{-}{-}recursive}
+\FunctionTok{cmake} \AttributeTok{{-}{-}preset}\NormalTok{ release}
+\FunctionTok{cmake} \AttributeTok{{-}{-}build} \AttributeTok{{-}{-}preset}\NormalTok{ release}
+\end{Highlighting}
+\end{Shaded}
+
+Optional profile-guided, LTO release build (trains on the bundled corpus):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./tools/pgo.sh}
+\end{Highlighting}
+\end{Shaded}
+
+GCC is required (gcc/g++). The result is \texttt{build/release-pgo/ce-convert};
+the normal release preset is unchanged.
+
+Development build with ASan and UBSan:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}{-}preset}\NormalTok{ dev}
+\FunctionTok{cmake} \AttributeTok{{-}{-}build} \AttributeTok{{-}{-}preset}\NormalTok{ dev}
+\ExtensionTok{ctest} \AttributeTok{{-}{-}preset}\NormalTok{ dev}
+\end{Highlighting}
+\end{Shaded}
+
+The presets are canonical. A stdlib-only Python front end wraps them:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./scripts/build.sh}                      \CommentTok{\# Dev}
+\ExtensionTok{./scripts/build.sh}\NormalTok{ build }\AttributeTok{{-}{-}release}
+\ExtensionTok{./scripts/build.sh}\NormalTok{ build }\AttributeTok{{-}{-}dry{-}run}
+\end{Highlighting}
+\end{Shaded}
+
+Python 3.12+ is development tooling only; the runtime has no Python
+dependency. \texttt{manifest.json} is the version source; do not edit
+\texttt{include/ce/version.hpp} to change it.
+
+\subsection{Test}\label{test}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{ctest} \AttributeTok{{-}{-}preset}\NormalTok{ release}
+\end{Highlighting}
+\end{Shaded}
+
+Unit tests live in \texttt{tests/unit}. Conformance tests against calibre belong in
+\texttt{tests/conformance} and are recorded with the installed \texttt{ebook-convert}
+binary. Do not make the build depend on Python or calibre; the runtime has no
+Python dependency.
+
+\subsection{Architecture invariants}\label{architecture-invariants}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{ce\_core} exposes the \texttt{Book} model. EPUB parsing produces a \texttt{Book}; renderers
+  consume a \texttt{Book}; writers only receive text, images and metadata.
+\item
+  EPUB-internal paths are forward-slash, relative to the OPF directory and
+  normalized. \texttt{ManifestItem::href} keeps that OPF-relative form;
+  \texttt{ManifestItem::archive\_path} is the resolved ZIP path. Use \texttt{ce/url.hpp}; do
+  not hand-roll path joining.
+\item
+  One spine document is parsed at a time. Do not keep all parsed DOMs alive.
+\item
+  CSS matching uses lexbor selectors. Computed styles are limited to the
+  properties the renderer needs: \texttt{display}, \texttt{visibility}, \texttt{font-style},
+  \texttt{font-weight}, \texttt{font-size}, \texttt{font-family}, \texttt{margin-top}, \texttt{margin-bottom},
+  \texttt{white-space}, \texttt{text-transform}, \texttt{list-style-type}, \texttt{text-decoration},
+  \texttt{vertical-align}, \texttt{line-height}, \texttt{text-align}, \texttt{text-indent}, \texttt{position},
+  \texttt{left}, \texttt{right}, \texttt{top}, \texttt{bottom}, \texttt{width} and \texttt{height}.
+  Shorthands are expanded in cascade order; custom properties are resolved
+  through \texttt{var()} without a new dependency.
+\item
+  Fixed-layout reconstruction lives in \texttt{src/output/layout.cpp}, a DOM-free
+  geometry layer. The writer builds spans from positioned elements; the layer
+  decides lines, reading order, blocks and page furniture. Keep it separate
+  from DOM traversal and test the pure grouping functions directly.
+\item
+  Reflowable table classification lives in \texttt{src/output/table.cpp}, a DOM-free
+  model and span grid. The writer fills \texttt{TableShape}; the classifier chooses
+  transcript, key/value, data, matrix or HTML fallback. Keep the classifier
+  and grid functions unit-tested and free of DOM dependencies.
+\item
+  Page images in fixed-layout books are kept in source order before the
+  reconstructed text. The image is the visual authority; the text layer is a
+  searchable edition. Do not add OCR or image-based table reconstruction.
+\item
+  Margin-derived blank lines are not emitted. Structural blocks get exactly one
+  blank line; fenced code preserves its internal blank lines. Empty spacer
+  blocks are dropped.
+\item
+  The Markdown renderer must not use \texttt{std::regex}. Parsing and escaping are
+  explicit.
+\item
+  Output is deterministic: image ordering is by manifest href; no random IDs
+  are introduced. Timestamps are confined to ZIP metadata.
+\item
+  Errors are \texttt{ce::Error} exceptions with actionable messages, caught at the CLI
+  boundary. Never silently ignore a malformed input or an unsupported option.
+\item
+  No network access and no DRM circumvention. Encrypted content is rejected.
+\end{itemize}
+
+\subsection{Coding rules}\label{coding-rules}
+
+\begin{itemize}
+\tightlist
+\item
+  C++17 only. Use \texttt{std::filesystem}, \texttt{std::string\_view}, \texttt{std::optional},
+  \texttt{std::variant}, RAII and the standard containers.
+\item
+  No owning raw pointers. Use \texttt{std::unique\_ptr}/\texttt{std::vector}/\texttt{std::string}.
+\item
+  No new dependency without adding it as a pinned submodule, licensing it in
+  \texttt{third\_party/README.md} and \texttt{NOTICE}, and documenting why.
+\item
+  Keep the CLI option registry (\texttt{test\_EpubEngine/cli/main.cpp}) and
+  \texttt{docs/compatibility.md} in sync. Implement an option or reject it explicitly.
+\item
+  Every new parser, escaping rule, or user-visible option needs a unit test.
+\item
+  Use \texttt{clang-format} with the repository \texttt{.clang-format}.
+\end{itemize}
+
+\subsection{Dependencies}\label{dependencies}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Dependency & Role \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+miniz & ZIP read/write and DEFLATE \\
+zlib-ng & Raw DEFLATE compression/inflate and hardware CRC-32 \\
+pugixml & OPF/NCX/XML parsing \\
+lexbor & HTML5 parsing, CSS parsing, selector matching \\
+Catch2 & tests only \\
+\end{longtable}
+}
+
+Versions are pinned in \texttt{third\_party/README.md}.
+
+\subsection{Performance contract}\label{performance-contract}
+
+The target is not "faster than Python at any cost"; it is a small, predictable
+native binary. Current reference: the 3 MB MEE teacher\textquotesingle s book converts to
+Markdown/TXTZ in about 0.13 s and \textasciitilde14.7 MB peak RSS in a release build. Calibre
+takes minutes on the same book. Benchmark large books after parser, CSS or
+layout changes. Images are kept compressed between the input and output ZIPs;
+do not reintroduce a decompress/recompress round trip without measuring it.
+
+\subsection{Current limitations}\label{current-limitations}
+
+See \texttt{docs/compatibility.md}. Notable gaps: Textile output (rejected), full
+calibre byte-for-byte Markdown output, and non-ASCII \texttt{text-transform}.
+\texttt{-\/-markdown-compat=calibre} is a best-effort mode, not a byte-identical clone
+yet. Fixed-layout reconstruction is geometric: a page mixing single-column prose
+with a multi-column block can linearize imperfectly, and complex infographics
+become readable text blocks rather than reconstructed graphics.
+
+\end{document}

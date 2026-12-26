@@ -1,0 +1,232 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Formats}\label{formats}
+
+\subsection{Input}\label{input}
+
+\subsubsection{EPUB}\label{epub}
+
+Supported:
+
+\begin{itemize}
+\tightlist
+\item
+  EPUB 2.x and 3.x containers
+\item
+  \texttt{META-INF/container.xml} with the first rootfile
+\item
+  OPF2 and OPF3 metadata: title, creators (\texttt{file-as}, \texttt{role}), language,
+  publisher, date, description, identifiers, subjects, series
+  (\texttt{calibre:series}, \texttt{belongs-to-collection}), cover
+\item
+  Manifest, spine order, \texttt{linear} flag, guide cover references
+\item
+  XHTML content, including invalid XHTML recovered by an HTML5 parser
+\item
+  Linked CSS, \texttt{\textless{}style\textgreater{}} blocks, inline styles, common selectors, media
+  queries, local \texttt{@import}, \texttt{@supports}, CSS custom properties and \texttt{var()}
+\item
+  Fixed-layout EPUBs (\texttt{rendition:layout=pre-paginated}): positioned text is
+  reconstructed into paragraphs, headings, lists, tables and columns; page
+  images are kept in source order
+\item
+  JPEG, PNG, GIF, SVG, WebP, AVIF and JXL manifest images; compressed ZIP
+  payloads are copied into TXTZ without decoding or recompression (a source
+  entry stored without DEFLATE stays stored, so TXTZ size tracks the input)
+\item
+  UTF-8 and UTF-16 text with BOM
+\item
+  EPUB font obfuscation is ignored (fonts are not needed for text output)
+\end{itemize}
+
+Rejected:
+
+\begin{itemize}
+\tightlist
+\item
+  Adobe rights (\texttt{META-INF/rights.xml})
+\item
+  Non-font encryption (\texttt{META-INF/encryption.xml})
+\item
+  Missing container/OPF, empty manifest, missing spine
+\end{itemize}
+
+Known limitations:
+
+\begin{itemize}
+\tightlist
+\item
+  Encrypted/DRM content is never decrypted.
+\item
+  CSS support is intentionally a subset; unsupported properties are ignored.
+  \texttt{docs/compatibility.md} lists the supported cascade and property set.
+\item
+  \texttt{calc()} is not evaluated. \texttt{@supports} evaluates only its boolean structure;
+  every feature query is treated as supported.
+\item
+  Percentage margins are treated as zero.
+\item
+  Only the first rootfile is read.
+\item
+  Text encoding detection handles BOMs, XML declarations, HTML meta charset
+  and CSS \texttt{@charset}; \texttt{-\/-input-encoding} overrides detection. Unknown encodings
+  are rejected.
+\item
+  MathML is preserved as raw HTML and inline SVG with visible text is preserved
+  as raw HTML; image-only SVG wrappers are skipped. Neither is laid out.
+\item
+  Fixed-layout reconstruction is geometry-based. Pages that mix a single-column
+  prose block with a multi-column block may linearize imperfectly. Complex
+  infographics are readable text blocks, not reconstructed graphics; the page
+  image is the visual authority. There is no OCR.
+\item
+  Same- and cross-document footnotes are indexed and emitted as GFM notes.
+\item
+  No font embedding or subsetting.
+\item
+  No remote resources.
+\end{itemize}
+
+\subsubsection{KEPUB}\label{kepub}
+
+KEPUB files are EPUB containers with Kobo spans. The EPUB reader accepts
+\texttt{.kepub} and treats the spans as ordinary inline HTML.
+
+\subsection{Output}\label{output}
+
+\subsubsection{\texorpdfstring{\texttt{.txt}}{.txt}}\label{txt}
+
+Plain text or Markdown text, UTF-8, configurable newline style. Image
+references can be kept in Markdown, but images are not written. Use \texttt{.txtz} or
+\texttt{.md} when images are needed.
+
+\subsubsection{\texorpdfstring{\texttt{.txtz}}{.txtz}}\label{txtz}
+
+ZIP archive:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{index.txt       Markdown or plain text}
+\NormalTok{images/         referenced images plus cover}
+\NormalTok{metadata.opf    OPF1{-}style metadata, text{-}formatting, cover path}
+\end{Highlighting}
+\end{Shaded}
+
+The TXTZ text file is always named \texttt{index.txt}, matching calibre. Image names
+are deterministic (\texttt{000000.jpg}, \ldots) and ordered by manifest href.
+
+\subsubsection{\texorpdfstring{\texttt{.md} / \texttt{.markdown}}{.md / .markdown}}\label{md--markdown}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{book.md}
+\NormalTok{book\_images/}
+\NormalTok{  000000.jpg}
+\NormalTok{  ...}
+\end{Highlighting}
+\end{Shaded}
+
+Image links point at the sibling directory. The default directory name is
+\texttt{\textless{}stem\textgreater{}\_images}; \texttt{-\/-image-dir} overrides it.
+
+\subsection{Future formats}\label{future-formats}
+
+See \texttt{ROADMAP.md}. M2 and the format-fidelity pass polish EPUB → Markdown. The
+next input formats are HTML/TXT/FB2/DOCX, then EPUB output, then AZW3/MOBI.
+PDF input will use poppler\textquotesingle s \texttt{pdftohtml}/\texttt{pdftotext} instead of porting a PDF
+renderer. PDF output is deliberately out of scope.
+
+\end{document}

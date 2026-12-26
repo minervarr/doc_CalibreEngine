@@ -1,0 +1,272 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Compatibility}\label{compatibility}
+
+This is the current option matrix. ``Implemented'' means the option parses and has
+the documented effect. ``Partial'' means it parses but only part of the behavior
+exists; the CLI warns where it matters. Unknown options are rejected.
+
+M2 and the reader-facing format-fidelity pass are complete. The EPUB → Markdown
+quality contract is in \texttt{docs/markdown-quality.md}; remaining known gaps are
+listed there and in \texttt{ROADMAP.md}.
+
+\subsection{Implemented}\label{implemented}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Option & Status & Notes \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{-\/-txt-output-formatting=plain} & implemented & default for \texttt{.txt}/\texttt{.txtz} \\
+\texttt{-\/-txt-output-formatting=markdown} & implemented & \\
+\texttt{-\/-txt-output-formatting=textile} & rejected & not implemented; explicit error \\
+\texttt{-\/-keep-image-references} & implemented & writes \texttt{images/NNNNNN.ext} links \\
+\texttt{-\/-keep-links} & implemented & external links only \\
+\texttt{-\/-use-alt-text-for-images} & implemented & when image refs are off \\
+\texttt{-\/-newline=system\textbar{}unix\textbar{}windows\textbar{}old\_mac} & implemented & text outputs \\
+\texttt{-\/-txt-output-encoding} & UTF-8 only & other encodings rejected \\
+\texttt{-\/-markdown-compat=gfm\textbar{}calibre} & implemented & GFM is the default; calibre mode is normalized compatibility \\
+\texttt{-\/-markdown-front-matter} & implemented & YAML front matter \\
+\texttt{-\/-image-dir} & implemented & image link prefix \\
+\texttt{-\/-inline-toc} & implemented & nested list from NCX/nav; titles only \\
+\texttt{-\/-max-line-length} & implemented & wraps plain text and prose lines; leaves headings, tables, code and footnote definitions alone \\
+\texttt{-\/-force-max-line-length} & implemented & breaks words longer than the limit \\
+\texttt{-\/-extra-css} & implemented & local CSS file applied after the book stylesheets \\
+\texttt{-\/-filter-css} & implemented & comma-separated property names ignored during the cascade \\
+\texttt{-\/-deterministic} & implemented & fixed TXTZ ZIP timestamps \\
+\texttt{-\/-debug-pipeline} & partial & writes \texttt{input/} manifest files, \texttt{styles/documents.tsv} computed style rows and \texttt{output.\textless{}ext\textgreater{}}; not calibre\textquotesingle s processed HTML/CSS stages \\
+\texttt{-\/-base-font-size} & implemented & used by CSS length resolution \\
+\texttt{-\/-input-encoding} & implemented & overrides BOM/XML/meta charset detection \\
+\texttt{-\/-title}, \texttt{-\/-authors}, \texttt{-\/-language}, \texttt{-\/-publisher}, \texttt{-\/-pubdate}, \texttt{-\/-series}, \texttt{-\/-series-index} & implemented & metadata overrides \\
+\texttt{-\/-verbose} / \texttt{-v} & implemented & repeatable \\
+\texttt{-\/-help}, \texttt{-\/-version} & implemented & \\
+\end{longtable}
+}
+
+\subsection{Partial or accepted with a warning}\label{partial-or-accepted-with-a-warning}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Option & Current behavior \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{-\/-input-profile}, \texttt{-\/-output-profile} & warning; only \texttt{default} semantics \\
+\end{longtable}
+}
+
+\subsection{Explicitly rejected}\label{explicitly-rejected}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Option & Behavior \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{-\/-txt-output-formatting=textile} & rejected by the enum; Textile is not advertised \\
+\texttt{-\/-smarten-punctuation} & rejected with an explicit error \\
+\texttt{-\/-remove-paragraph-spacing} & rejected with an explicit error \\
+\texttt{-\/-insert-blank-line} & rejected with an explicit error \\
+\texttt{-\/-search-replace} & rejected with an explicit error \\
+\end{longtable}
+}
+
+Unknown options are rejected with an explicit error. This is intentional: a
+silent fallback would produce convincingly wrong output.
+
+Common calibre options that are not implemented include
+\texttt{-\/-change-justification}, \texttt{-\/-chapter}, \texttt{-\/-chapter-mark}, \texttt{-\/-page-breaks-before},
+\texttt{-\/-toc-threshold}, \texttt{-\/-no-default-epub-cover}, and all PDF/AZW3/DOCX-specific
+options. They are rejected as unknown options.
+
+\subsection{CSS support}\label{css-support}
+
+The CSS engine is a rendering subset, not a browser. It aims to preserve the
+structure and inline formatting a reader can see in Markdown.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Feature & Support \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Cascade & selector specificity, source order, \texttt{!important}, inline \texttt{style}, \texttt{-\/-filter-css} \\
+Media queries & \texttt{screen}/\texttt{all} evaluated, \texttt{print}/\texttt{amzn-mobi} excluded, comma lists, \texttt{not}, \texttt{only}, \texttt{and}, unknown features treated as matching \\
+\texttt{@supports} & boolean \texttt{not}/\texttt{and}/\texttt{or} structure; every feature query is treated as supported \\
+\texttt{@import} & local manifest stylesheets, resolved relative to the importing sheet and bounded to eight levels; media queries honoured \\
+CSS-wide keywords & \texttt{inherit}, \texttt{initial}, \texttt{unset} and \texttt{revert} for supported properties \\
+Custom properties & \texttt{-\/-name} cascade and inheritance, \texttt{var()} with fallback, nested references and cycle rejection \\
+Display & \texttt{none}, \texttt{block} and \texttt{inline} layout groups; table/flex/grid values map to their block or inline group \\
+Visibility & inherited; a descendant may restore \texttt{visibility:\ visible} \\
+Font & \texttt{font-style}, \texttt{font-weight} (keywords, relative and numeric), \texttt{font-size}, \texttt{font-family} family hints (serif/sans/mono, bold/demi/light, italic), \texttt{line-height}, and the \texttt{font} shorthand for style/weight/size/line-height/family \\
+Box spacing & \texttt{margin} shorthand and \texttt{margin-top}/\texttt{margin-bottom}; lengths, percentages, \texttt{em}/\texttt{rem} and font-relative keywords. Margins do not create blank paragraphs \\
+Positioning & \texttt{position}, \texttt{left}, \texttt{right}, \texttt{top}, \texttt{bottom}, \texttt{width}, \texttt{height}; lengths and percentages for fixed-layout reconstruction \\
+Whitespace & \texttt{normal}, \texttt{nowrap}, \texttt{pre}, \texttt{pre-wrap}, \texttt{pre-line}, \texttt{break-spaces} \\
+Text & \texttt{text-align}, \texttt{text-indent}, \texttt{text-transform}, \texttt{text-decoration:\ line-through}, \texttt{vertical-align:\ super}/\texttt{sub} \\
+Lists & \texttt{list-style}/\texttt{list-style-type}: disc, circle, square, decimal, none \\
+Fixed layout & \texttt{rendition:layout=pre-paginated} metadata plus geometry detection; page images kept first, text reconstructed, page furniture removed \\
+Ignored & colours, backgrounds, borders, \texttt{calc()}, \texttt{letter-spacing}, page breaks, pseudo-element content \\
+\end{longtable}
+}
+
+Unsupported properties are ignored rather than turning into literal text.
+
+\subsection{Output differences from calibre}\label{output-differences-from-calibre}
+
+\begin{itemize}
+\tightlist
+\item
+  GFM mode does not escape parentheses, braces or \texttt{+} in ordinary text.
+\item
+  GFM mode escapes \texttt{\textasciitilde{}}, \texttt{=}, ordered-list markers and code-span backticks in
+  addition to the M1 set.
+\item
+  Footnote references become GFM \texttt{{[}\^{}n{]}} links, including notes in other spine
+  documents; calibre keeps its own link text.
+\item
+  Tables are rendered by content shape: transcripts and headerless key/value
+  tables become lists, data tables become GFM pipe tables, matrices become
+  long-format tables, and only cells with unsupported block content fall back
+  to raw HTML. Calibre flattens or drops most of these distinctions.
+\item
+  Tables keep their \texttt{\textless{}caption\textgreater{}} as a paragraph line and use an empty header row
+  when the source has no \texttt{\textless{}th\textgreater{}}; calibre flattens cells into loose lines.
+\item
+  MathML, inline SVG and ruby are emitted as raw HTML.
+\item
+  GFM mode writes \texttt{!{[}{]}(src)} for images without alt text; calibre writes
+  \texttt{!(src)}.
+\item
+  GFM mode uses \texttt{-} bullets and four-space nesting; calibre uses \texttt{+} and tabs.
+\item
+  Blank lines between blocks are normalized to one. Margin-only scene-break
+  spacing is not reproduced; explicit \texttt{\textless{}hr\textgreater{}} and textual markers are.
+\item
+  Fixed-layout page images are kept, and the positioned text layer is
+  reconstructed. Calibre may only keep one or the other.
+\item
+  Multi-column fixed-layout pages are read column by column; contents rows
+  become list entries. Complex infographics linearize into readable text
+  blocks rather than reproducing the graphic.
+\item
+  Ordered list styles other than decimal keep decimal markers; Markdown has no
+  portable representation for alpha or roman labels.
+\item
+  Inline file links are reduced to text; calibre also drops them in text mode.
+\item
+  Ordinary internal links and same-document anchors are dropped in both modes;
+  the output is standalone. Footnote references are the exception.
+\item
+  Image sets are the referenced images plus cover. Calibre may include all
+  manifest images after its own trimming pass.
+\item
+  Scene-break spacing from CSS margins is not reproduced; explicit markers are.
+\item
+  \texttt{metadata.opf} does not reproduce calibre\textquotesingle s timestamp, chapter-tour metadata
+  or contributor string.
+\item
+  Language codes are kept as found in the OPF (\texttt{en}), not converted to
+  calibre\textquotesingle s three-letter form (\texttt{eng}).
+\item
+  \texttt{-\/-markdown-compat=calibre} is normalized, not byte-identical. All six
+  quick-start books pass visible-text and image-hash parity; differences are
+  trailing spaces, blank-line runs, inline emphasis spacing and TOC marker
+  spacing.
+\end{itemize}
+
+\subsection{CLI behavior}\label{cli-behavior}
+
+\begin{itemize}
+\tightlist
+\item
+  Extension inference matches calibre: \texttt{.txt}, \texttt{.txtz}, \texttt{.md}/\texttt{.markdown}.
+\item
+  The \texttt{.EXT} shorthand (\texttt{book.epub} + \texttt{.txtz}) is supported.
+\item
+  \texttt{.md} implies Markdown and image extraction unless explicitly overridden.
+\item
+  \texttt{.txtz} defaults to plain text.
+\item
+  Output directories are created as needed.
+\item
+  Exit code 0 on success, 1 on error.
+\end{itemize}
+
+\end{document}
