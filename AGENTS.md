@@ -1,10 +1,10 @@
 <!-- REPARTO EN TRES REPOSITORIOS. Mapa de rutas viejas -> nuevas (todas relativas al repositorio original calibreEngine):
   CMakeLists.txt, CMakePresets.json, manifest.json, cmake/, include/, src/, LICENSE, NOTICE, .clang-*, packaging/arch/PKGBUILD,
-  scripts/{build.sh,build_pyz.py,pyproject.toml,uv.lock,src/}, third_party/{miniz,pugixml,lexbor,zlib-ng}  -> src-epub-engine (mismas rutas)
-  tests/ (unit, corpus, fuzz, conformance), tools/, examples/, scripts/tests/, third_party/catch2      -> test-epub-engine (mismas rutas; tests/CMakeLists.txt + CMakeLists.txt raiz)
+  scripts/{build.sh,build_pyz.py,pyproject.toml,uv.lock,src/}, third_party/{miniz,pugixml,lexbor,zlib-ng}  -> src_EpubEngine (mismas rutas)
+  tests/ (unit, corpus, fuzz, conformance), tools/, examples/, scripts/tests/, third_party/catch2      -> test_EpubEngine (mismas rutas; tests/CMakeLists.txt + CMakeLists.txt raiz)
   README.md, ROADMAP.md, AGENTS.md, docs/, .opencode/, third_party/README.md, tests/**/README.md,
-  examples/buksNerio/README.md                                                                       -> doc-epub-engine (mismas rutas)
-  Construir y probar: cmake -S test-epub-engine -B build -G Ninja && cmake --build build -j4 && ctest --test-dir build
+  examples/buksNerio/README.md                                                                       -> doc_EpubEngine (mismas rutas)
+  Construir y probar: cmake -S test_EpubEngine -B build -G Ninja && cmake --build build -j4 && ctest --test-dir build
   (presets, ctest --preset y build/ del texto de abajo valen para el original; en el reparto usar los comandos de arriba.) -->
 
 # calibreEngine agent guide
